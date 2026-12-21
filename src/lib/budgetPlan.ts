@@ -22,9 +22,10 @@ export function budgetSummary(b:Budget,ledger:LedgerEntry[],day:number,cheapest=
  const plan=planFor(b),spent=ledger.reduce((s,l)=>s+l.total,0),remaining=b.total-spent,ordersLeft=Math.max(0,plan.orders-ledger.length);
  const W=b.period==='weekly'?1:CONFIG.plan.weeksPerMonth;
  const schedule=Array.from({length:plan.orders},(_,i)=>({week:Math.floor(i*W/Math.max(1,plan.orders)),cap:plan.cap}));
- const weekend=b.plan==='weekend_splurge'&&'c2' in plan&&typeof plan.c2==='number';
+ const weekendCap=b.plan==='weekend_splurge'&&'c2' in plan&&typeof plan.c2==='number'?plan.c2:undefined;
+ const weekend=weekendCap!==undefined;
  const capType=weekend?(day%7===6||day%7===0?'Weekend':'Weekday'):'Active';
- const cap=weekend?Math.min(Math.max(0,remaining),capType==='Weekend'?plan.c2!:plan.cap):allowance(remaining,ordersLeft);
+ const cap=weekend?Math.min(Math.max(0,remaining),capType==='Weekend'?weekendCap:plan.cap):allowance(remaining,ordersLeft);
  return {spent,remaining,ordersLeft,cap,capType,plannedOrders:plan.orders,pace:pacing(spent,expectedSpent(schedule,day)),state:!b.on?'off':!b.configured?'setup':remaining<=0||ordersLeft<=0||remaining<cheapest?'exhausted':b.total<CONFIG.plan.typicalOrder?'small':'active'};
 }
 export const budgetImpact=(b:Budget,ledger:LedgerEntry[],day:number,total:Paise)=>{
