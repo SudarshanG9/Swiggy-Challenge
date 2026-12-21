@@ -36,5 +36,5 @@ export const CONFIG = {
     location: "Home · Banashankari",
     addressId: "demo-home",
   },
-  solver: { pool: 14, largePool: 12, maxPeople: 8, diversity: 0.6, retain: 40 },
+  solver: { pool: 14, largePool: 12, maxPeople: 8, diversity: 0.6, topK: 5 },
 };

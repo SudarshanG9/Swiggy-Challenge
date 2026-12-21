@@ -15,6 +15,7 @@ import { useAppStore } from "../../store/index.ts";
 import { formatINR, rupees } from "../../lib/money.ts";
 import {
   changeLine,
+  PROFILES,
   evaluateEdit,
   solveTable,
   type TableOption,
@@ -41,6 +42,8 @@ export default function TableBudget() {
   const [options, setOptions] = useState<TableOption[]>([]),
     [loading, setLoading] = useState(true),
     [custom, setCustom] = useState(false),
+    [selectedId, setSelectedId] = useState<string | null>(null),
+    [alternativesOpen, setAlternativesOpen] = useState(false),
     [swapId, setSwapId] = useState<string | null>(null),
     [addOpen, setAddOpen] = useState(false),
     [bookingOpen, setBookingOpen] = useState(false);
@@ -62,6 +65,8 @@ export default function TableBudget() {
     setLoading(true);
     setOptions([]);
     setCustom(false);
+    setSelectedId(null);
+    setAlternativesOpen(false);
     let cancelled = false;
     let worker: Worker | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -72,6 +77,7 @@ export default function TableBudget() {
         setOptions(results);
         setLoading(false);
         const first = results[0];
+        setSelectedId(first?.id ?? null);
         s.setTable({
           profile: first?.profile ?? null,
           lines: first?.lines ?? [],
@@ -127,9 +133,25 @@ export default function TableBudget() {
   }
   const choose = (o: TableOption) => {
     setCustom(false);
+    setSelectedId(o.id);
+    setAlternativesOpen(false);
     s.setTable({ profile: o.profile, lines: structuredClone(o.lines) });
   };
   const lines: Line[] = t.lines;
+  const profiles = PROFILES.filter((profile) =>
+    options.some((o) => o.profile === profile),
+  );
+  const alternatives = options.filter((o) => o.profile === t.profile);
+  const selectedOption = alternatives.find((o) => o.id === selectedId);
+  const edited =
+    !!selectedOption &&
+    (lines.length !== selectedOption.lines.length ||
+      lines.some(
+        (l) =>
+          !selectedOption.lines.some(
+            (o) => o.dish.id === l.dish.id && o.qty === l.qty,
+          ),
+      ));
   return (
     <div className="table-content">
       <BackTitle title="Table Budget" to={"/dineout/" + v.id} />
@@ -215,19 +237,24 @@ export default function TableBudget() {
       ) : (
         <>
           <div className="combo-tabs">
-            {options.map((o) => (
+            {profiles.map((profile) => (
               <button
-                className={!custom && t.profile === o.profile ? "selected" : ""}
-                key={o.profile}
-                onClick={() => choose(o)}
+                className={!custom && t.profile === profile ? "selected" : ""}
+                key={profile}
+                aria-pressed={!custom && t.profile === profile}
+                onClick={() =>
+                  choose(options.find((o) => o.profile === profile)!)
+                }
               >
-                {o.profile}
+                {profile}
               </button>
             ))}
             <button
               className={custom ? "selected" : ""}
               onClick={() => {
                 setCustom(true);
+                setSelectedId(null);
+                setAlternativesOpen(false);
                 s.setTable({ profile: null, lines: [] });
               }}
             >
@@ -240,10 +267,11 @@ export default function TableBudget() {
               description="Increase the budget, change food preferences, reduce group size, or build a custom basket."
             />
           )}
-          {options.length > 0 && options.length < 3 && !custom && (
+          {profiles.length > 0 && profiles.length < 3 && !custom && (
             <p className="small muted">
-              Only {options.length} genuinely distinct option
-              {options.length === 1 ? "" : "s"} fit these constraints.
+              Only {profiles.length} recommendation{" "}
+              {profiles.length === 1 ? "category has" : "categories have"}{" "}
+              genuinely distinct plans within these constraints.
             </p>
           )}
           {(options.length > 0 || custom) && (
@@ -258,15 +286,81 @@ export default function TableBudget() {
                   <b>{formatINR(Math.round(result.bill.total / t.people))}</b>
                 </span>
               </section>
-              {!custom &&
-                options
-                  .find((o) => o.profile === t.profile)
-                  ?.reasons.map((reason) => (
-                    <p className="reason" key={reason}>
-                      <CheckCircle2 size={16} />
-                      {reason}
+              {!custom && selectedOption && (
+                <>
+                  {edited ? (
+                    <p className="small muted">
+                      Edited recommendation · coverage and totals recalculated.
                     </p>
-                  ))}
+                  ) : (
+                    selectedOption.reasons.map((reason) => (
+                      <p className="reason" key={reason}>
+                        <CheckCircle2 size={16} />
+                        {reason}
+                      </p>
+                    ))
+                  )}
+                  <section className="alternative-section">
+                    <div className="flex-between">
+                      <span className="small muted">
+                        Option{" "}
+                        {alternatives.findIndex((o) => o.id === selectedId) + 1}{" "}
+                        of {alternatives.length}
+                      </span>
+                      {alternatives.length > 1 && (
+                        <button
+                          className="text-button"
+                          aria-expanded={alternativesOpen}
+                          onClick={() => setAlternativesOpen((x) => !x)}
+                        >
+                          {alternativesOpen
+                            ? "Hide alternatives"
+                            : "View alternatives"}{" "}
+                          ({alternatives.length - 1})
+                        </button>
+                      )}
+                    </div>
+                    {alternativesOpen && (
+                      <div className="alternative-list">
+                        {alternatives.map((o, i) => (
+                          <button
+                            key={o.id}
+                            className={
+                              "alternative-card " +
+                              (o.id === selectedId ? "selected" : "")
+                            }
+                            aria-label={
+                              "Choose option " +
+                              (i + 1) +
+                              " · " +
+                              formatINR(o.bill.total)
+                            }
+                            aria-pressed={o.id === selectedId}
+                            onClick={() => choose(o)}
+                          >
+                            <div className="flex-between">
+                              <b>
+                                Option {i + 1}
+                                {o.id === selectedId ? " · selected" : ""}
+                              </b>
+                              <strong>{formatINR(o.bill.total)}</strong>
+                            </div>
+                            <small>
+                              {formatINR(Math.round(o.bill.total / t.people))}{" "}
+                              per person
+                            </small>
+                            <p>
+                              {o.lines
+                                .map((l) => l.qty + " × " + l.dish.name)
+                                .join(" · ")}
+                            </p>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                </>
+              )}
               <section className="card group-menu">
                 <div className="flex-between">
                   <h2>Your table order</h2>

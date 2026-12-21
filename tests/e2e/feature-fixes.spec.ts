@@ -50,3 +50,33 @@ test("Dineout detail supports ordinary bookings independently of meal planning",
   ).toBeVisible();
   await expect(page.getByText("3 guests · 19:30")).toBeVisible();
 });
+
+test("table budget displays and switches between distinct ranked alternatives", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Dineout", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Plan Table Budget", exact: true })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Balanced", exact: true }),
+  ).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText("Option 1 of 5")).toBeVisible();
+  await page.getByRole("button", { name: "View alternatives (4)" }).click();
+  await expect(
+    page.getByRole("button", { name: /Choose option / }),
+  ).toHaveCount(5);
+  const before = await page.locator(".group-menu").innerText();
+  await page.getByRole("button", { name: /Choose option 2/ }).click();
+  await expect(page.getByText("Option 2 of 5")).toBeVisible();
+  expect(await page.locator(".group-menu").innerText()).not.toBe(before);
+  await page
+    .getByRole("button", { name: "Budget-Friendly", exact: true })
+    .click();
+  await expect(page.getByText("Option 1 of 5")).toBeVisible();
+  await expect(
+    page.getByText("Plan covers the group and fits the budget."),
+  ).toBeVisible();
+});

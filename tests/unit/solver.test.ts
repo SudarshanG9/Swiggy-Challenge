@@ -2,7 +2,11 @@ import { it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { DineoutVenue, TableParams } from "../../src/lib/types.ts";
-import { solveTable, evaluateEdit } from "../../src/lib/tableSolver.ts";
+import {
+  solveTable,
+  evaluateEdit,
+  PROFILES,
+} from "../../src/lib/tableSolver.ts";
 import { discountNudge } from "../../src/lib/pricing.ts";
 const venues: DineoutVenue[] = JSON.parse(
   readFileSync(new URL("../../src/data/dineout.json", import.meta.url), "utf8"),
@@ -23,15 +27,40 @@ it("finds real and diverse valid table options", () => {
       assert.ok(evaluateEdit(o.lines, p).valid);
       assert.ok(o.bill.total <= budget);
     }
-    for (let i = 0; i < opts.length; i++)
-      for (let j = i + 1; j < opts.length; j++) {
-        const a = new Set(opts[i].lines.map((l) => l.dish.id)),
-          b = new Set(opts[j].lines.map((l) => l.dish.id));
-        assert.ok(
-          [...a].filter((id) => b.has(id)).length / new Set([...a, ...b]).size <
-            0.6,
-        );
+    assert.equal(
+      new Set(
+        opts.map((o) =>
+          o.lines
+            .map((l) => l.dish.id)
+            .sort()
+            .join("|"),
+        ),
+      ).size,
+      opts.length,
+    );
+    const diversity = (a: (typeof opts)[number], b: (typeof opts)[number]) => {
+      const aa = new Set(a.lines.map((l) => l.dish.id)),
+        bb = new Set(b.lines.map((l) => l.dish.id));
+      return (
+        [...aa].filter((id) => bb.has(id)).length / new Set([...aa, ...bb]).size
+      );
+    };
+    const groups = PROFILES.map((profile) =>
+      opts.filter((o) => o.profile === profile),
+    );
+    for (const group of groups) {
+      assert.equal(group.length, 5);
+      assert.equal(new Set(group.map((o) => o.id)).size, group.length);
+      for (let i = 0; i < group.length; i++) {
+        if (i > 0) assert.ok(group[i - 1].score >= group[i].score);
+        for (let j = i + 1; j < group.length; j++)
+          assert.ok(diversity(group[i], group[j]) < 0.6);
       }
+    }
+    const primaries = groups.map((group) => group[0]);
+    for (let i = 0; i < primaries.length; i++)
+      for (let j = i + 1; j < primaries.length; j++)
+        assert.ok(diversity(primaries[i], primaries[j]) < 0.6);
   }
 });
 it("computes the 760-to-799 smart save using seeded dishes", () => {
@@ -55,4 +84,16 @@ it("computes the 760-to-799 smart save using seeded dishes", () => {
   assert.equal(n?.from, 79800);
   assert.equal(n?.to, 67116);
   assert.equal(n?.saving, 12684);
+});
+
+it("returns no invented recommendations when a complete table is impossible", () => {
+  const p: TableParams = {
+    budget: 10000,
+    people: 4,
+    diet: "mixed",
+    cfg: v.dineIn,
+  };
+  assert.deepEqual(solveTable(v.menu, p), []);
+  const restricted = v.menu.filter((d) => d.diet === "veg");
+  assert.deepEqual(solveTable(restricted, { ...p, budget: 150000 }), []);
 });

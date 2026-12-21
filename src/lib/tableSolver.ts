@@ -73,6 +73,7 @@ export function evaluateEdit(lines: Line[], p: TableParams): EditResult {
 }
 export interface TableOption {
   profile: Profile;
+  id: string;
   lines: Line[];
   bill: ReturnType<typeof dineInBill>;
   reasons: string[];
@@ -86,6 +87,7 @@ const similarity = (a: Line[], b: Line[]) => {
   );
 };
 type Candidate = {
+  mask: number;
   lines: Line[];
   score: number;
   bill: ReturnType<typeof dineInBill>;
@@ -98,10 +100,12 @@ export function solveTable(menu: Dish[], p: TableParams): TableOption[] {
     .filter((d) => dietAllowed(d, p.diet))
     .sort((a, b) => b.popularity - a.popularity || a.id.localeCompare(b.id))
     .slice(0, p.people > 6 ? CONFIG.solver.largePool : CONFIG.solver.pool);
-  const stacks: Record<Profile, Candidate[]> = {
-    Balanced: [],
-    "More Variety": [],
-    "Budget-Friendly": [],
+  // One best quantity allocation per distinct set of dish IDs, per profile.
+  // The candidate pool is capped at 14, so at most 2^14 sets per profile.
+  const stacks: Record<Profile, Map<number, Candidate>> = {
+    Balanced: new Map(),
+    "More Variety": new Map(),
+    "Budget-Friendly": new Map(),
   };
   const minCoef =
     (1 + (p.cfg.serviceChargeBps - (p.cfg.studentDiscount?.bps ?? 0)) / 10000) *
@@ -116,17 +120,21 @@ export function solveTable(menu: Dish[], p: TableParams): TableOption[] {
     staples: number,
     mains: number,
     distinct: number,
+    mask: number,
   ) {
     const list = stacks[profile];
+    const previous = list.get(mask);
     if (
-      list.length >= CONFIG.solver.retain &&
-      score <= list[list.length - 1].score
+      previous &&
+      (score < previous.score ||
+        (score === previous.score && bill.total >= previous.bill.total))
     )
       return;
     const lines = pool.flatMap((dish, i) =>
       qty[i] > 0 ? [{ dish, qty: qty[i] }] : [],
     );
     const c = {
+      mask,
       lines,
       score,
       bill,
@@ -138,9 +146,7 @@ export function solveTable(menu: Dish[], p: TableParams): TableOption[] {
           "% of table budget",
       ],
     };
-    list.push(c);
-    list.sort((a, b) => b.score - a.score || a.bill.total - b.bill.total);
-    if (list.length > CONFIG.solver.retain) list.pop();
+    list.set(mask, c);
   }
   function dfs(
     i: number,
@@ -153,6 +159,7 @@ export function solveTable(menu: Dish[], p: TableParams): TableOption[] {
     vegMain: number,
     nonVegMain: number,
     pop: number,
+    mask: number,
   ) {
     if (
       subtotal * minCoef > p.budget + 4 ||
@@ -185,6 +192,7 @@ export function solveTable(menu: Dish[], p: TableParams): TableOption[] {
           staples,
           mains,
           distinct,
+          mask,
         );
       keep(
         "More Variety",
@@ -193,6 +201,7 @@ export function solveTable(menu: Dish[], p: TableParams): TableOption[] {
         staples,
         mains,
         distinct,
+        mask,
       );
       if (fit <= 0.85)
         keep(
@@ -202,6 +211,7 @@ export function solveTable(menu: Dish[], p: TableParams): TableOption[] {
           staples,
           mains,
           distinct,
+          mask,
         );
       return;
     }
@@ -221,20 +231,66 @@ export function solveTable(menu: Dish[], p: TableParams): TableOption[] {
         vegMain + (d.category === "main" && d.diet === "veg" ? q : 0),
         nonVegMain + (d.category === "main" && d.diet !== "veg" ? q : 0),
         pop + q * d.popularity,
+        mask | (q > 0 ? 1 << i : 0),
       );
     }
     qty[i] = 0;
   }
-  dfs(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-  const out: TableOption[] = [];
-  for (const profile of PROFILES) {
-    const poolCandidates = stacks[profile];
-    const found = poolCandidates.find((c) =>
-      out.every((o) => similarity(o.lines, c.lines) < CONFIG.solver.diversity),
+  dfs(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+  const ranked = PROFILES.map((profile) => ({
+    profile,
+    candidates: [...stacks[profile].values()].sort(
+      (a, b) =>
+        b.score - a.score || a.bill.total - b.bill.total || a.mask - b.mask,
+    ),
+    selected: [] as Candidate[],
+  }));
+  const used = new Set<number>();
+  const primaries: Candidate[] = [];
+  // Reserve the most suitable distinct primary for each category first.
+  for (const group of ranked) {
+    const primary = group.candidates.find((c) =>
+      primaries.every(
+        (other) => similarity(other.lines, c.lines) < CONFIG.solver.diversity,
+      ),
     );
-    if (found) out.push({ ...found, profile });
+    if (primary) {
+      group.selected.push(primary);
+      used.add(primary.mask);
+      primaries.push(primary);
+    }
   }
-  return out;
+  // Fill each visible category with up to K diverse alternatives. Round-robin
+  // allocation prevents the first profile consuming every shared candidate.
+  for (let rank = 1; rank < CONFIG.solver.topK; rank++) {
+    for (const group of ranked) {
+      if (!group.selected.length || group.selected.length !== rank) continue;
+      const firstIndex = group.candidates.indexOf(
+        group.selected[group.selected.length - 1],
+      );
+      const next = group.candidates
+        .slice(firstIndex + 1)
+        .find(
+          (c) =>
+            !used.has(c.mask) &&
+            group.selected.every(
+              (other) =>
+                similarity(other.lines, c.lines) < CONFIG.solver.diversity,
+            ),
+        );
+      if (next) {
+        group.selected.push(next);
+        used.add(next.mask);
+      }
+    }
+  }
+  return ranked.flatMap(({ profile, selected }) =>
+    selected.map(({ mask, ...c }) => ({
+      ...c,
+      profile,
+      id: profile + ":" + mask,
+    })),
+  );
 }
 export function changeLine(lines: Line[], dish: Dish, delta: number): Line[] {
   const existing = lines.find((l) => l.dish.id === dish.id),

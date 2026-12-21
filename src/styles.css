@@ -1944,3 +1944,35 @@ input::-webkit-outer-spin-button {
 .venue-budget-callout p {
   margin-block: 8px 12px;
 }
+
+/* Ranked group-plan alternatives */
+.alternative-section {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: white;
+}
+.alternative-list {
+  display: grid;
+  gap: 8px;
+}
+.alternative-card {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.alternative-card.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.alternative-card small {
+  color: var(--muted);
+}
+.alternative-card p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
