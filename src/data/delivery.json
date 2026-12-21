@@ -1,0 +1,2158 @@
+[
+  {
+    "id": "roll",
+    "name": "Roll & Bowl",
+    "area": "Jayanagar",
+    "cuisines": [
+      "North Indian",
+      "Rolls"
+    ],
+    "rating": 4.6,
+    "etaMin": [
+      20,
+      30
+    ],
+    "packaging": 1000,
+    "costForOne": 14900,
+    "offer": {
+      "label": "Potential offer: ₹100 off above ₹249",
+      "minItemTotal": 24900,
+      "off": 10000
+    },
+    "image": "roll",
+    "menu": [
+      {
+        "id": "roll-0",
+        "name": "Paneer Roll",
+        "price": 9900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.91,
+        "maxQty": 4,
+        "tags": [
+          "high_protein",
+          "bestseller"
+        ],
+        "proteinG": 22
+      },
+      {
+        "id": "roll-1",
+        "name": "Lime Soda",
+        "price": 4000,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.9,
+        "maxQty": 4,
+        "tags": [
+          "light",
+          "bestseller"
+        ],
+        "proteinG": 0
+      },
+      {
+        "id": "roll-2",
+        "name": "Chicken Roll",
+        "price": 13900,
+        "category": "main",
+        "diet": "nonveg",
+        "serves": 1,
+        "popularity": 0.88,
+        "maxQty": 4,
+        "tags": [
+          "high_protein",
+          "bestseller"
+        ],
+        "proteinG": 25
+      },
+      {
+        "id": "roll-3",
+        "name": "Tandoori Mushroom",
+        "price": 15900,
+        "category": "starter",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.87,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 12
+      },
+      {
+        "id": "roll-4",
+        "name": "Dal Tadka",
+        "price": 15900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.86,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 17
+      },
+      {
+        "id": "roll-5",
+        "name": "Jeera Rice",
+        "price": 13900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.85,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "roll-6",
+        "name": "Butter Naan",
+        "price": 5500,
+        "category": "bread",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.83,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "roll-7",
+        "name": "Gulab Jamun",
+        "price": 7900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.82,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "roll-8",
+        "name": "Fresh Lime Soda",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.81,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 0
+      },
+      {
+        "id": "roll-9",
+        "name": "Masala Chaas",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.79,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 4
+      },
+      {
+        "id": "roll-10",
+        "name": "Chicken Tikka",
+        "price": 22900,
+        "category": "starter",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.78,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 25
+      },
+      {
+        "id": "roll-11",
+        "name": "Chicken Curry",
+        "price": 24900,
+        "category": "main",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.77,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 28
+      },
+      {
+        "id": "roll-12",
+        "name": "Paneer Butter Masala",
+        "price": 22900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.75,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 24
+      },
+      {
+        "id": "roll-13",
+        "name": "Kachumber Salad",
+        "price": 6500,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.74,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 3
+      },
+      {
+        "id": "roll-14",
+        "name": "Veg Pulao",
+        "price": 17900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.73,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 10
+      },
+      {
+        "id": "roll-15",
+        "name": "Chocolate Mousse",
+        "price": 11900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.72,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "roll-16",
+        "name": "Egg Fried Rice",
+        "price": 19900,
+        "category": "rice",
+        "diet": "egg",
+        "serves": 2,
+        "popularity": 0.7,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 18
+      },
+      {
+        "id": "roll-17",
+        "name": "Masala Fries",
+        "price": 9900,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.69,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "roll-18",
+        "name": "Mango Lassi",
+        "price": 8500,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.68,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 7
+      }
+    ]
+  },
+  {
+    "id": "dal",
+    "name": "The Dal Studio",
+    "area": "Banashankari",
+    "cuisines": [
+      "North Indian",
+      "Thali"
+    ],
+    "rating": 4.5,
+    "etaMin": [
+      25,
+      35
+    ],
+    "packaging": 1000,
+    "costForOne": 14900,
+    "offer": {
+      "label": "Potential offer: ₹100 off above ₹249",
+      "minItemTotal": 24900,
+      "off": 10000
+    },
+    "image": "rice",
+    "menu": [
+      {
+        "id": "dal-0",
+        "name": "Rajma Rice Combo",
+        "price": 14500,
+        "category": "combo",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.91,
+        "maxQty": 4,
+        "tags": [
+          "high_protein",
+          "bestseller"
+        ],
+        "proteinG": 22
+      },
+      {
+        "id": "dal-1",
+        "name": "Moong Dal Khichdi",
+        "price": 15900,
+        "category": "combo",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.9,
+        "maxQty": 4,
+        "tags": [
+          "light",
+          "bestseller"
+        ],
+        "proteinG": 18
+      },
+      {
+        "id": "dal-2",
+        "name": "Curd",
+        "price": 4900,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.88,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 8
+      },
+      {
+        "id": "dal-3",
+        "name": "Tandoori Mushroom",
+        "price": 15900,
+        "category": "starter",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.87,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 12
+      },
+      {
+        "id": "dal-4",
+        "name": "Dal Tadka",
+        "price": 15900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.86,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 17
+      },
+      {
+        "id": "dal-5",
+        "name": "Jeera Rice",
+        "price": 13900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.85,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "dal-6",
+        "name": "Butter Naan",
+        "price": 5500,
+        "category": "bread",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.83,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "dal-7",
+        "name": "Gulab Jamun",
+        "price": 7900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.82,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "dal-8",
+        "name": "Fresh Lime Soda",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.81,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 0
+      },
+      {
+        "id": "dal-9",
+        "name": "Masala Chaas",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.79,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 4
+      },
+      {
+        "id": "dal-10",
+        "name": "Chicken Tikka",
+        "price": 22900,
+        "category": "starter",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.78,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 25
+      },
+      {
+        "id": "dal-11",
+        "name": "Chicken Curry",
+        "price": 24900,
+        "category": "main",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.77,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 28
+      },
+      {
+        "id": "dal-12",
+        "name": "Paneer Butter Masala",
+        "price": 22900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.75,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 24
+      },
+      {
+        "id": "dal-13",
+        "name": "Kachumber Salad",
+        "price": 6500,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.74,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 3
+      },
+      {
+        "id": "dal-14",
+        "name": "Veg Pulao",
+        "price": 17900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.73,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 10
+      },
+      {
+        "id": "dal-15",
+        "name": "Chocolate Mousse",
+        "price": 11900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.72,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "dal-16",
+        "name": "Egg Fried Rice",
+        "price": 19900,
+        "category": "rice",
+        "diet": "egg",
+        "serves": 2,
+        "popularity": 0.7,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 18
+      },
+      {
+        "id": "dal-17",
+        "name": "Masala Fries",
+        "price": 9900,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.69,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "dal-18",
+        "name": "Mango Lassi",
+        "price": 8500,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.68,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 7
+      }
+    ]
+  },
+  {
+    "id": "south",
+    "name": "South Table",
+    "area": "JP Nagar",
+    "cuisines": [
+      "South Indian",
+      "Breakfast"
+    ],
+    "rating": 4.7,
+    "etaMin": [
+      20,
+      25
+    ],
+    "packaging": 1000,
+    "costForOne": 14900,
+    "offer": {
+      "label": "Potential offer: ₹100 off above ₹249",
+      "minItemTotal": 24900,
+      "off": 10000
+    },
+    "image": "dosa",
+    "menu": [
+      {
+        "id": "south-0",
+        "name": "Pesarattu & Sambar",
+        "price": 14900,
+        "category": "combo",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.91,
+        "maxQty": 4,
+        "tags": [
+          "high_protein",
+          "bestseller"
+        ],
+        "proteinG": 21
+      },
+      {
+        "id": "south-1",
+        "name": "Idli Sambar",
+        "price": 13900,
+        "category": "combo",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.9,
+        "maxQty": 4,
+        "tags": [
+          "light",
+          "bestseller"
+        ],
+        "proteinG": 12
+      },
+      {
+        "id": "south-2",
+        "name": "Filter Coffee",
+        "price": 4500,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.88,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 8
+      },
+      {
+        "id": "south-3",
+        "name": "Tandoori Mushroom",
+        "price": 15900,
+        "category": "starter",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.87,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 12
+      },
+      {
+        "id": "south-4",
+        "name": "Dal Tadka",
+        "price": 15900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.86,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 17
+      },
+      {
+        "id": "south-5",
+        "name": "Jeera Rice",
+        "price": 13900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.85,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "south-6",
+        "name": "Butter Naan",
+        "price": 5500,
+        "category": "bread",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.83,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "south-7",
+        "name": "Gulab Jamun",
+        "price": 7900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.82,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "south-8",
+        "name": "Fresh Lime Soda",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.81,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 0
+      },
+      {
+        "id": "south-9",
+        "name": "Masala Chaas",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.79,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 4
+      },
+      {
+        "id": "south-10",
+        "name": "Chicken Tikka",
+        "price": 22900,
+        "category": "starter",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.78,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 25
+      },
+      {
+        "id": "south-11",
+        "name": "Chicken Curry",
+        "price": 24900,
+        "category": "main",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.77,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 28
+      },
+      {
+        "id": "south-12",
+        "name": "Paneer Butter Masala",
+        "price": 22900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.75,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 24
+      },
+      {
+        "id": "south-13",
+        "name": "Kachumber Salad",
+        "price": 6500,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.74,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 3
+      },
+      {
+        "id": "south-14",
+        "name": "Veg Pulao",
+        "price": 17900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.73,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 10
+      },
+      {
+        "id": "south-15",
+        "name": "Chocolate Mousse",
+        "price": 11900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.72,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "south-16",
+        "name": "Egg Fried Rice",
+        "price": 19900,
+        "category": "rice",
+        "diet": "egg",
+        "serves": 2,
+        "popularity": 0.7,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 18
+      },
+      {
+        "id": "south-17",
+        "name": "Masala Fries",
+        "price": 9900,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.69,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "south-18",
+        "name": "Mango Lassi",
+        "price": 8500,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.68,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 7
+      }
+    ]
+  },
+  {
+    "id": "garden",
+    "name": "Garden Cafe",
+    "area": "Banashankari",
+    "cuisines": [
+      "Cafe",
+      "Continental"
+    ],
+    "rating": 4.3,
+    "etaMin": [
+      25,
+      35
+    ],
+    "packaging": 1000,
+    "costForOne": 14900,
+    "offer": {
+      "label": "Potential offer: ₹100 off above ₹249",
+      "minItemTotal": 24900,
+      "off": 10000
+    },
+    "image": "sandwich",
+    "menu": [
+      {
+        "id": "garden-0",
+        "name": "Veg Sandwich & Juice",
+        "price": 14900,
+        "category": "combo",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.91,
+        "maxQty": 4,
+        "tags": [
+          "light",
+          "bestseller"
+        ],
+        "proteinG": 12
+      },
+      {
+        "id": "garden-1",
+        "name": "Grilled Cheese",
+        "price": 16900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.9,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 15
+      },
+      {
+        "id": "garden-2",
+        "name": "Lemon Tea",
+        "price": 4500,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.88,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 8
+      },
+      {
+        "id": "garden-3",
+        "name": "Tandoori Mushroom",
+        "price": 15900,
+        "category": "starter",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.87,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 12
+      },
+      {
+        "id": "garden-4",
+        "name": "Dal Tadka",
+        "price": 15900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.86,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 17
+      },
+      {
+        "id": "garden-5",
+        "name": "Jeera Rice",
+        "price": 13900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.85,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "garden-6",
+        "name": "Butter Naan",
+        "price": 5500,
+        "category": "bread",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.83,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "garden-7",
+        "name": "Gulab Jamun",
+        "price": 7900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.82,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "garden-8",
+        "name": "Fresh Lime Soda",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.81,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 0
+      },
+      {
+        "id": "garden-9",
+        "name": "Masala Chaas",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.79,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 4
+      },
+      {
+        "id": "garden-10",
+        "name": "Chicken Tikka",
+        "price": 22900,
+        "category": "starter",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.78,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 25
+      },
+      {
+        "id": "garden-11",
+        "name": "Chicken Curry",
+        "price": 24900,
+        "category": "main",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.77,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 28
+      },
+      {
+        "id": "garden-12",
+        "name": "Paneer Butter Masala",
+        "price": 22900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.75,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 24
+      },
+      {
+        "id": "garden-13",
+        "name": "Kachumber Salad",
+        "price": 6500,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.74,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 3
+      },
+      {
+        "id": "garden-14",
+        "name": "Veg Pulao",
+        "price": 17900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.73,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 10
+      },
+      {
+        "id": "garden-15",
+        "name": "Chocolate Mousse",
+        "price": 11900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.72,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "garden-16",
+        "name": "Egg Fried Rice",
+        "price": 19900,
+        "category": "rice",
+        "diet": "egg",
+        "serves": 2,
+        "popularity": 0.7,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 18
+      },
+      {
+        "id": "garden-17",
+        "name": "Masala Fries",
+        "price": 9900,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.69,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "garden-18",
+        "name": "Mango Lassi",
+        "price": 8500,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.68,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 7
+      }
+    ]
+  },
+  {
+    "id": "biryani",
+    "name": "Biryani Yard",
+    "area": "Jayanagar",
+    "cuisines": [
+      "Biryani",
+      "Hyderabadi"
+    ],
+    "rating": 4.5,
+    "etaMin": [
+      30,
+      40
+    ],
+    "packaging": 1500,
+    "costForOne": 21900,
+    "offer": {
+      "label": "Potential offer: ₹100 off above ₹249",
+      "minItemTotal": 24900,
+      "off": 10000
+    },
+    "image": "biryani",
+    "menu": [
+      {
+        "id": "biryani-0",
+        "name": "Chicken Biryani Combo",
+        "price": 17900,
+        "category": "combo",
+        "diet": "nonveg",
+        "serves": 1,
+        "popularity": 0.91,
+        "maxQty": 4,
+        "tags": [
+          "high_protein",
+          "bestseller"
+        ],
+        "proteinG": 25
+      },
+      {
+        "id": "biryani-1",
+        "name": "Vegetable Biryani",
+        "price": 17900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.9,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 12
+      },
+      {
+        "id": "biryani-2",
+        "name": "Raita",
+        "price": 4500,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.88,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 8
+      },
+      {
+        "id": "biryani-3",
+        "name": "Tandoori Mushroom",
+        "price": 15900,
+        "category": "starter",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.87,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 12
+      },
+      {
+        "id": "biryani-4",
+        "name": "Dal Tadka",
+        "price": 15900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.86,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 17
+      },
+      {
+        "id": "biryani-5",
+        "name": "Jeera Rice",
+        "price": 13900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.85,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "biryani-6",
+        "name": "Butter Naan",
+        "price": 5500,
+        "category": "bread",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.83,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "biryani-7",
+        "name": "Gulab Jamun",
+        "price": 7900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.82,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "biryani-8",
+        "name": "Fresh Lime Soda",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.81,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 0
+      },
+      {
+        "id": "biryani-9",
+        "name": "Masala Chaas",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.79,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 4
+      },
+      {
+        "id": "biryani-10",
+        "name": "Chicken Tikka",
+        "price": 22900,
+        "category": "starter",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.78,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 25
+      },
+      {
+        "id": "biryani-11",
+        "name": "Chicken Curry",
+        "price": 24900,
+        "category": "main",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.77,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 28
+      },
+      {
+        "id": "biryani-12",
+        "name": "Paneer Butter Masala",
+        "price": 22900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.75,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 24
+      },
+      {
+        "id": "biryani-13",
+        "name": "Kachumber Salad",
+        "price": 6500,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.74,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 3
+      },
+      {
+        "id": "biryani-14",
+        "name": "Veg Pulao",
+        "price": 17900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.73,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 10
+      },
+      {
+        "id": "biryani-15",
+        "name": "Chocolate Mousse",
+        "price": 11900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.72,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "biryani-16",
+        "name": "Egg Fried Rice",
+        "price": 19900,
+        "category": "rice",
+        "diet": "egg",
+        "serves": 2,
+        "popularity": 0.7,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 18
+      },
+      {
+        "id": "biryani-17",
+        "name": "Masala Fries",
+        "price": 9900,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.69,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "biryani-18",
+        "name": "Mango Lassi",
+        "price": 8500,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.68,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 7
+      }
+    ]
+  },
+  {
+    "id": "pizza",
+    "name": "Crust Collective",
+    "area": "JP Nagar",
+    "cuisines": [
+      "Pizza",
+      "Italian"
+    ],
+    "rating": 4.4,
+    "etaMin": [
+      25,
+      45
+    ],
+    "packaging": 1200,
+    "costForOne": 21900,
+    "offer": {
+      "label": "Potential offer: ₹100 off above ₹249",
+      "minItemTotal": 24900,
+      "off": 10000
+    },
+    "image": "pizza",
+    "menu": [
+      {
+        "id": "pizza-0",
+        "name": "Margherita Meal",
+        "price": 18900,
+        "category": "combo",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.91,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 17
+      },
+      {
+        "id": "pizza-1",
+        "name": "Garden Pizza",
+        "price": 21900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.9,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 8
+      },
+      {
+        "id": "pizza-2",
+        "name": "Garlic Bread",
+        "price": 8900,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.88,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 8
+      },
+      {
+        "id": "pizza-3",
+        "name": "Tandoori Mushroom",
+        "price": 15900,
+        "category": "starter",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.87,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 12
+      },
+      {
+        "id": "pizza-4",
+        "name": "Dal Tadka",
+        "price": 15900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.86,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 17
+      },
+      {
+        "id": "pizza-5",
+        "name": "Jeera Rice",
+        "price": 13900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.85,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "pizza-6",
+        "name": "Butter Naan",
+        "price": 5500,
+        "category": "bread",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.83,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "pizza-7",
+        "name": "Gulab Jamun",
+        "price": 7900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.82,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "pizza-8",
+        "name": "Fresh Lime Soda",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.81,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 0
+      },
+      {
+        "id": "pizza-9",
+        "name": "Masala Chaas",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.79,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 4
+      },
+      {
+        "id": "pizza-10",
+        "name": "Chicken Tikka",
+        "price": 22900,
+        "category": "starter",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.78,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 25
+      },
+      {
+        "id": "pizza-11",
+        "name": "Chicken Curry",
+        "price": 24900,
+        "category": "main",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.77,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 28
+      },
+      {
+        "id": "pizza-12",
+        "name": "Paneer Butter Masala",
+        "price": 22900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.75,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 24
+      },
+      {
+        "id": "pizza-13",
+        "name": "Kachumber Salad",
+        "price": 6500,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.74,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 3
+      },
+      {
+        "id": "pizza-14",
+        "name": "Veg Pulao",
+        "price": 17900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.73,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 10
+      },
+      {
+        "id": "pizza-15",
+        "name": "Chocolate Mousse",
+        "price": 11900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.72,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "pizza-16",
+        "name": "Egg Fried Rice",
+        "price": 19900,
+        "category": "rice",
+        "diet": "egg",
+        "serves": 2,
+        "popularity": 0.7,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 18
+      },
+      {
+        "id": "pizza-17",
+        "name": "Masala Fries",
+        "price": 9900,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.69,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "pizza-18",
+        "name": "Mango Lassi",
+        "price": 8500,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.68,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 7
+      }
+    ]
+  },
+  {
+    "id": "wok",
+    "name": "Wok Street",
+    "area": "BTM Layout",
+    "cuisines": [
+      "Chinese",
+      "Asian"
+    ],
+    "rating": 4.2,
+    "etaMin": [
+      25,
+      35
+    ],
+    "packaging": 1500,
+    "costForOne": 21900,
+    "offer": {
+      "label": "Potential offer: ₹100 off above ₹249",
+      "minItemTotal": 24900,
+      "off": 10000
+    },
+    "image": "noodles",
+    "menu": [
+      {
+        "id": "wok-0",
+        "name": "Hakka Noodle Meal",
+        "price": 19900,
+        "category": "combo",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.91,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 12
+      },
+      {
+        "id": "wok-1",
+        "name": "Chilli Chicken",
+        "price": 22900,
+        "category": "main",
+        "diet": "nonveg",
+        "serves": 1,
+        "popularity": 0.9,
+        "maxQty": 4,
+        "tags": [
+          "high_protein",
+          "bestseller"
+        ],
+        "proteinG": 25
+      },
+      {
+        "id": "wok-2",
+        "name": "Spring Roll",
+        "price": 9900,
+        "category": "starter",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.88,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 8
+      },
+      {
+        "id": "wok-3",
+        "name": "Tandoori Mushroom",
+        "price": 15900,
+        "category": "starter",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.87,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 12
+      },
+      {
+        "id": "wok-4",
+        "name": "Dal Tadka",
+        "price": 15900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.86,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 17
+      },
+      {
+        "id": "wok-5",
+        "name": "Jeera Rice",
+        "price": 13900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.85,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "wok-6",
+        "name": "Butter Naan",
+        "price": 5500,
+        "category": "bread",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.83,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "wok-7",
+        "name": "Gulab Jamun",
+        "price": 7900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.82,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "wok-8",
+        "name": "Fresh Lime Soda",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.81,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 0
+      },
+      {
+        "id": "wok-9",
+        "name": "Masala Chaas",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.79,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 4
+      },
+      {
+        "id": "wok-10",
+        "name": "Chicken Tikka",
+        "price": 22900,
+        "category": "starter",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.78,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 25
+      },
+      {
+        "id": "wok-11",
+        "name": "Chicken Curry",
+        "price": 24900,
+        "category": "main",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.77,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 28
+      },
+      {
+        "id": "wok-12",
+        "name": "Paneer Butter Masala",
+        "price": 22900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.75,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 24
+      },
+      {
+        "id": "wok-13",
+        "name": "Kachumber Salad",
+        "price": 6500,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.74,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 3
+      },
+      {
+        "id": "wok-14",
+        "name": "Veg Pulao",
+        "price": 17900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.73,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 10
+      },
+      {
+        "id": "wok-15",
+        "name": "Chocolate Mousse",
+        "price": 11900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.72,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "wok-16",
+        "name": "Egg Fried Rice",
+        "price": 19900,
+        "category": "rice",
+        "diet": "egg",
+        "serves": 2,
+        "popularity": 0.7,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 18
+      },
+      {
+        "id": "wok-17",
+        "name": "Masala Fries",
+        "price": 9900,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.69,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "wok-18",
+        "name": "Mango Lassi",
+        "price": 8500,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.68,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 7
+      }
+    ]
+  },
+  {
+    "id": "grill",
+    "name": "Grill House",
+    "area": "Jayanagar",
+    "cuisines": [
+      "Grill",
+      "North Indian"
+    ],
+    "rating": 4.6,
+    "etaMin": [
+      35,
+      45
+    ],
+    "packaging": 1000,
+    "costForOne": 21900,
+    "offer": {
+      "label": "Potential offer: ₹100 off above ₹249",
+      "minItemTotal": 24900,
+      "off": 10000
+    },
+    "image": "grill",
+    "menu": [
+      {
+        "id": "grill-0",
+        "name": "Chicken Grill Combo",
+        "price": 23900,
+        "category": "combo",
+        "diet": "nonveg",
+        "serves": 1,
+        "popularity": 0.91,
+        "maxQty": 4,
+        "tags": [
+          "high_protein",
+          "bestseller"
+        ],
+        "proteinG": 30
+      },
+      {
+        "id": "grill-1",
+        "name": "Paneer Tikka Wrap",
+        "price": 20900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.9,
+        "maxQty": 4,
+        "tags": [
+          "high_protein",
+          "bestseller"
+        ],
+        "proteinG": 23
+      },
+      {
+        "id": "grill-2",
+        "name": "Mint Chaas",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.88,
+        "maxQty": 4,
+        "tags": [
+          "bestseller"
+        ],
+        "proteinG": 8
+      },
+      {
+        "id": "grill-3",
+        "name": "Tandoori Mushroom",
+        "price": 15900,
+        "category": "starter",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.87,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 12
+      },
+      {
+        "id": "grill-4",
+        "name": "Dal Tadka",
+        "price": 15900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.86,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 17
+      },
+      {
+        "id": "grill-5",
+        "name": "Jeera Rice",
+        "price": 13900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.85,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "grill-6",
+        "name": "Butter Naan",
+        "price": 5500,
+        "category": "bread",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.83,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "grill-7",
+        "name": "Gulab Jamun",
+        "price": 7900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.82,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "grill-8",
+        "name": "Fresh Lime Soda",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.81,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 0
+      },
+      {
+        "id": "grill-9",
+        "name": "Masala Chaas",
+        "price": 4900,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.79,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 4
+      },
+      {
+        "id": "grill-10",
+        "name": "Chicken Tikka",
+        "price": 22900,
+        "category": "starter",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.78,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 25
+      },
+      {
+        "id": "grill-11",
+        "name": "Chicken Curry",
+        "price": 24900,
+        "category": "main",
+        "diet": "nonveg",
+        "serves": 2,
+        "popularity": 0.77,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 28
+      },
+      {
+        "id": "grill-12",
+        "name": "Paneer Butter Masala",
+        "price": 22900,
+        "category": "main",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.75,
+        "maxQty": 4,
+        "tags": [
+          "high_protein"
+        ],
+        "proteinG": 24
+      },
+      {
+        "id": "grill-13",
+        "name": "Kachumber Salad",
+        "price": 6500,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.74,
+        "maxQty": 4,
+        "tags": [
+          "light"
+        ],
+        "proteinG": 3
+      },
+      {
+        "id": "grill-14",
+        "name": "Veg Pulao",
+        "price": 17900,
+        "category": "rice",
+        "diet": "veg",
+        "serves": 2,
+        "popularity": 0.73,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 10
+      },
+      {
+        "id": "grill-15",
+        "name": "Chocolate Mousse",
+        "price": 11900,
+        "category": "dessert",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.72,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "grill-16",
+        "name": "Egg Fried Rice",
+        "price": 19900,
+        "category": "rice",
+        "diet": "egg",
+        "serves": 2,
+        "popularity": 0.7,
+        "maxQty": 6,
+        "tags": [],
+        "proteinG": 18
+      },
+      {
+        "id": "grill-17",
+        "name": "Masala Fries",
+        "price": 9900,
+        "category": "side",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.69,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 8
+      },
+      {
+        "id": "grill-18",
+        "name": "Mango Lassi",
+        "price": 8500,
+        "category": "drink",
+        "diet": "veg",
+        "serves": 1,
+        "popularity": 0.68,
+        "maxQty": 4,
+        "tags": [],
+        "proteinG": 7
+      }
+    ]
+  }
+]

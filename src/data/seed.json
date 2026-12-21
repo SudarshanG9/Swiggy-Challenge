@@ -1,0 +1,24 @@
+{
+  "clockToday": 6,
+  "budget": {
+    "on": false,
+    "configured": false,
+    "total": 150000,
+    "period": "monthly",
+    "plan": "standard"
+  },
+  "ledger": [
+    {
+      "id": "ORD-001",
+      "total": 19400,
+      "day": 2,
+      "restaurant": "Seed order"
+    },
+    {
+      "id": "ORD-002",
+      "total": 17400,
+      "day": 5,
+      "restaurant": "Seed order"
+    }
+  ]
+}
