@@ -6,7 +6,7 @@ test("budget setup, constraint search, checkout and group smart save", async ({
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Good food. Better plans." }),
+    page.getByRole("heading", { name: "What are you in the mood for?" }),
   ).toBeVisible();
   await expect(
     page.getByRole("switch", { name: "Budget Mode" }),

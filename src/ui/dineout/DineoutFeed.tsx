@@ -15,13 +15,8 @@ export default function DineoutFeed() {
     <div className="dineout-content">
       <section className="dine-hero">
         <div>
-          <span className="eyebrow">GROUP DINING</span>
-          <h1>
-            A seat for
-            <br />
-            everyone.
-          </h1>
-          <p>Plan a shared order and split the all-in bill before you go.</p>
+          <h1>Discover dining spots</h1>
+          <p>Browse menus, book a table or plan a shared meal.</p>
         </div>
         <FoodPhoto image="mint" />
       </section>

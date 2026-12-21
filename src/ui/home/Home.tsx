@@ -1,8 +1,6 @@
 import {
   ArrowRight,
   Search,
-  Mic,
-  Sparkles,
   Wallet,
   CalendarDays,
   ShoppingBasket,
@@ -20,78 +18,58 @@ export default function Home() {
     summary = selectBudget(s),
     nav = useNavigate(),
     { openSheet } = useSheet(),
-    [notice, setNotice] = useState(false);
-  const quickFood = () => {
-    if (s.budget.configured) {
-      s.setBudgetOn(true);
-      nav("/food");
-    } else nav("/food?sheet=spend");
-  };
+    [notice, setNotice] = useState(false),
+    [query, setQuery] = useState("");
   return (
     <div className="home-content">
-      <button className="search-field" onClick={() => openSheet("assistant")}>
+      <form
+        className="search-field home-search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          nav(
+            "/food" +
+              (query.trim() ? "?q=" + encodeURIComponent(query.trim()) : ""),
+          );
+        }}
+      >
         <Search size={20} />
-        <span>Search food, places or a budget</span>
-        <Mic size={18} />
-      </button>
-      <section className="home-hero">
-        <div className="hero-copy">
-          <span className="eyebrow">YOUR CAMPUS, YOUR CRAVINGS</span>
-          <h1>
-            Good food.
-            <br />
-            Better plans.
-          </h1>
-          <p>Order in, go out, and make your money go further.</p>
-          <button className="hero-button" onClick={quickFood}>
-            Explore Budget Mode <ArrowRight size={16} />
-          </button>
-        </div>
-        <FoodPhoto className="hero-photo" image="thali" />
-      </section>
-      <div className="section-heading">
-        <h2>What are you in the mood for?</h2>
+        <input
+          aria-label="Search food on home"
+          placeholder="Search restaurants or dishes"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <button type="submit" className="icon-button" aria-label="Search food">
+          <ArrowRight size={20} />
+        </button>
+      </form>
+      <div className="section-heading home-title">
+        <h1>What are you in the mood for?</h1>
       </div>
       <div className="bento">
         <button className="bento-food" onClick={() => nav("/food")}>
           <Utensils size={20} />
           <b>Food delivery</b>
-          <small>Find your favourites</small>
+          <small>Restaurants and menus</small>
           <FoodPhoto image="biryani" />
         </button>
         <button className="bento-dine" onClick={() => nav("/dineout")}>
           <CalendarDays size={20} />
           <b>Dineout</b>
-          <small>Plan a table</small>
+          <small>Find a table</small>
           <FoodPhoto image="copper" />
         </button>
         <button className="bento-grocery" onClick={() => setNotice((v) => !v)}>
           <ShoppingBasket size={20} />
-          <b>Instamart</b>
+          <b>Groceries</b>
           <small>Outside demo scope</small>
         </button>
       </div>
       {notice && (
         <p role="status" className="muted">
-          Instamart is outside this prototype.
+          Grocery delivery is outside this prototype.
         </p>
       )}
-      <section className="pocket-strip">
-        <div className="round-icon">
-          <Sparkles size={23} />
-        </div>
-        <div>
-          <h3>Pocket Hero</h3>
-          <p>Find full meals within your budget.</p>
-        </div>
-        <button
-          className="icon-button"
-          onClick={quickFood}
-          aria-label="Explore budget-friendly food"
-        >
-          <ChevronRight size={24} />
-        </button>
-      </section>
       {s.budget.on && s.budget.configured ? (
         <section className="wallet-card">
           <div className="wallet-top">
@@ -142,11 +120,39 @@ export default function Home() {
           <div className="round-icon">
             <Wallet size={21} />
           </div>
-          <h2>Make every rupee count</h2>
+          <h2>Budget Mode</h2>
           <p>Set a spending plan and see all-in prices before ordering.</p>
-          <button onClick={() => openSheet("spend")} className="primary-button">
+          <button
+            onClick={() => openSheet("spend")}
+            className="secondary-button"
+          >
             Set up Budget Mode <ArrowRight size={17} />
           </button>
+        </section>
+      )}
+      {s.restaurants.length > 0 && (
+        <section className="nearby-section">
+          <div className="section-heading">
+            <h2>Popular nearby</h2>
+            <button className="text-button" onClick={() => nav("/food")}>
+              See all <ChevronRight size={15} />
+            </button>
+          </div>
+          <div className="nearby-grid">
+            {s.restaurants.slice(0, 2).map((r) => (
+              <button
+                key={r.id}
+                className="nearby-card"
+                onClick={() => nav("/food/" + r.id)}
+              >
+                <FoodPhoto image={r.image} />
+                <b>{r.name}</b>
+                <small>
+                  {r.etaMin.join("–")} min · {r.area}
+                </small>
+              </button>
+            ))}
+          </div>
         </section>
       )}
     </div>

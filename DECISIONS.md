@@ -10,3 +10,8 @@
 8. Modal plan sheet; non-modal assistant.
 9. Computed savings only, never negative or over-budget.
 10. No live network calls or money movement. Local adapter only; original distinct branding, unofficial demo.
+
+11. Dish-level meal categories are explicit sample metadata, not live opening hours.
+12. Direct reservations do not require a meal plan or deduct from the delivery budget.
+13. Top-K (five) candidates per profile; distinct dish sets, no fabricated options. Search remains bounded to the most popular 12–14 dishes.
+14. Service-first home with optional Budget Mode and original Pocket Plate visual identity.

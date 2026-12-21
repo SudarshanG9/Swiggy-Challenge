@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   Search,
   ArrowUpRight,
@@ -84,9 +84,20 @@ export default function FoodFeed() {
   const s = useAppStore(),
     nav = useNavigate(),
     { openSheet } = useSheet(),
+    [searchParams, setSearchParams] = useSearchParams(),
     summary = selectBudget(s),
-    [query, setQuery] = useState(""),
     [fitOnly, setFitOnly] = useState(false);
+  const query = searchParams.get("q") ?? "";
+  const setQuery = (value: string) =>
+    setSearchParams(
+      (params) => {
+        const next = new URLSearchParams(params);
+        if (value) next.set("q", value);
+        else next.delete("q");
+        return next;
+      },
+      { replace: true },
+    );
   const cap = effectiveCap(s.filters, s.budget.on ? summary.cap : undefined);
   const results = useMemo(
     () =>

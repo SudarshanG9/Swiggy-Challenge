@@ -15,8 +15,8 @@
   --orange-soft: #fff1e8;
   --mint: #126a50;
   --mint-soft: #e4f5ed;
-  --border: #e6e8e4;
-  --paper: #fafaf6;
+  --border: #e2e5e8;
+  --paper: #f7f8fa;
   --accent: var(--orange);
   --accent-soft: var(--orange-soft);
   --success: #116445;
@@ -231,9 +231,9 @@ input::-webkit-outer-spin-button {
   font-size: 12px;
 }
 .budget-toggle.enabled {
-  background: #e8f5ed;
-  border-color: #b7dcc5;
-  color: #126345;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .switch-track {
   width: 25px;
@@ -253,19 +253,19 @@ input::-webkit-outer-spin-button {
   box-shadow: 0 1px 3px #0002;
 }
 .enabled .switch-track {
-  background: #16734d;
+  background: var(--accent);
   justify-content: flex-end;
 }
 .header-budget {
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
 }
 .wallet-pill {
-  background: #e7f4e9;
-  color: #155b3c;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 11px;
-  border: 1px solid #c9e3d0;
+  border: 1px solid var(--accent);
   padding: 3px 9px;
   border-radius: 100px;
   min-height: 30px;
@@ -309,7 +309,7 @@ input::-webkit-outer-spin-button {
   right: 15px;
   bottom: 77px;
   z-index: 8;
-  background: #273c31;
+  background: var(--accent);
   color: white;
   display: flex;
   align-items: center;
@@ -1975,4 +1975,109 @@ input::-webkit-outer-spin-button {
   margin: 6px 0 0;
   font-size: 12px;
   line-height: 1.5;
+}
+
+/* Service-first home, independent visual identity. Budget remains opt-in. */
+.home-title h1 {
+  font-size: 23px;
+  line-height: 1.16;
+  margin: 2px 0 4px;
+}
+.home-search {
+  min-height: 52px;
+  padding-block: 4px;
+}
+.home-search .icon-button {
+  color: var(--orange);
+}
+.home-content .bento-food {
+  background: #fff3e9 !important;
+}
+.home-content .bento-dine {
+  background: #e8f5ee !important;
+}
+.home-content .bento-grocery {
+  background: #f1f2f6 !important;
+}
+.home-content .bento-food .food-photo {
+  transform: none;
+}
+.home-content .budget-promo {
+  border-color: #eddacb;
+}
+.home-content .budget-promo .round-icon {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+.home-content .budget-promo .secondary-button {
+  align-self: stretch;
+}
+.nearby-section {
+  display: grid;
+  gap: 8px;
+}
+.nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.nearby-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 8px;
+  text-align: left;
+  min-width: 0;
+}
+.nearby-card .food-photo {
+  width: 100%;
+  aspect-ratio: 1.6;
+  border-radius: 9px;
+}
+.nearby-card b {
+  font-size: 13px;
+}
+.nearby-card small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.location-budget .brand {
+  font-size: 17px;
+}
+.location-budget .brand-mark {
+  width: 27px;
+  height: 27px;
+}
+.location-budget .budget-toggle {
+  padding-inline: 7px;
+}
+@media (max-width: 360px) {
+  .location-budget .brand {
+    font-size: 15px;
+    gap: 4px;
+    letter-spacing: -0.6px;
+  }
+  .location-budget .brand-mark {
+    width: 23px;
+    height: 23px;
+  }
+  .location-budget .budget-toggle svg {
+    display: none;
+  }
+}
+@media (max-width: 330px) {
+  .location-budget .brand-mark {
+    display: none;
+  }
+  .location-budget .budget-toggle {
+    gap: 3px;
+    padding-inline: 5px;
+  }
+  .location-budget .wallet-pill {
+    padding-inline: 5px;
+  }
 }

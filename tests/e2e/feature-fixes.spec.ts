@@ -80,3 +80,22 @@ test("table budget displays and switches between distinct ranked alternatives", 
     page.getByText("Plan covers the group and fits the budget."),
   ).toBeVisible();
 });
+
+test("normal homepage search does not turn on Budget Mode", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("textbox", { name: "Search food on home" })
+    .fill("Biryani");
+  await page.getByRole("button", { name: "Search food", exact: true }).click();
+  await expect(
+    page.getByRole("textbox", { name: "Search restaurants or dishes" }),
+  ).toHaveValue("Biryani");
+  await expect(
+    page.getByRole("heading", { name: "Biryani Yard" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("switch", { name: "Budget Mode" }),
+  ).toHaveAttribute("aria-checked", "false");
+});

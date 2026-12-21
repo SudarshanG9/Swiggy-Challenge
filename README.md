@@ -24,10 +24,11 @@ Open `dist/local-preview.html` directly in your browser. The generated preview i
 ## Features
 
 - Budget Mode: monthly/weekly spending plans, pacing, four styles, order allowances, local persistence.
-- All-in delivery pricing in integer paise. Fitting complete meals are ranked before over-cap options.
+- All-in delivery pricing in integer paise. Fitting complete meals are ranked before over-cap options; independent breakfast, lunch, dinner and snack availability filters apply to each dish in a suggested basket.
 - Constraint assistant: deterministic parser, removable filters and pre-filled group table plans.
 - Mock checkout: cart, fee breakdown, budget impact, idempotent simulated order, live ledger update.
-- Table Budget: diet and group coverage rules, three alternative scoring profiles, asynchronous local search, edit and swap, discount counterfactual and mock reservation.
+- Dineout: restaurant details, sample menus, independent mock table booking and optional Table Budget planning.
+- Table Budget: diet and group coverage rules, three scoring profiles (up to five distinct ranked recommendations per profile), asynchronous local search, edit and swap, discount counterfactual and mock reservation.
 - Assumptions and reset: delivery reward toggle, illustrative pricing details, sample portion rules, reset via drawer or Shift+R outside text inputs.
 
 ## Test the complete demo
@@ -36,8 +37,8 @@ Open `dist/local-preview.html` directly in your browser. The generated preview i
 2. Open Food. Ask Budget AI: `Veg high-protein dinner under ₹185 all-in`. Three venues fit.
 3. Open Roll & Bowl and add the suggested Paneer Roll + Lime Soda meal. Checkout total ₹174.03. Pay **only in the simulated UI**. Check ₹958 rounded balance, five orders and ₹191 cap.
 4. Ask: `Dineout for 4 friends (mixed) under ₹1,500`. Open Copper Table.
-5. Explore solver options or choose Custom. Add Paneer Makhani, Chicken Handi, Jeera Rice, and two Tandoori Roti. Subtotal ₹760; bill ₹798. Add the suggested ₹39 Masala Papad: bill ₹671.16 and actual saving ₹126.84.
-6. Reserve the table (mock). Open assumptions to see the fee rules and reset.
+5. Explore the three profiles and **View alternatives** (up to five per profile) or choose Custom. Add Paneer Makhani, Chicken Handi, Jeera Rice, and two Tandoori Roti. Subtotal ₹760; bill ₹798. Add the suggested ₹39 Masala Papad: bill ₹671.16 and actual saving ₹126.84.
+6. Reserve the table (mock). From Dineout, open a restaurant detail page and try Book Table without a meal plan. Open assumptions to see the fee rules and reset.
 
 ## Quality checks
 
@@ -52,7 +53,7 @@ npm run test:e2e
 
 Use `PLAYWRIGHT_CHROME=1 npm run test:e2e` to use an installed Google Chrome instead. The E2E harness serves production assets via browser route fixtures; it does not require a web server or network.
 
-The unit runner uses Node's native TypeScript support and deterministic generated property cases because the requested Vitest/fast-check packages could not be completely resolved from the offline cache. Browser tests cover checkout, shared state, group savings, persistence, basic accessibility and responsive layout. Automated browser execution in the restricted local agent environment was blocked by OS sandbox restrictions; run the Playwright suite on your machine to verify full UI coverage.
+The unit runner uses Node's native TypeScript support and deterministic generated property cases because the requested Vitest/fast-check packages could not be completely resolved from the offline cache. Browser tests cover checkout, shared state, group savings, meal categories, independent table booking, ranked alternatives, standard homepage search, persistence, basic accessibility and responsive layout. Automated browser execution in the restricted local agent environment was blocked by OS sandbox restrictions; run the Playwright suite on your machine to verify full UI coverage.
 
 ## Architecture
 

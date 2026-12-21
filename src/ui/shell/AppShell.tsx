@@ -42,23 +42,17 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className={"phone-frame " + (dine ? "dine-theme" : "")}>
       <header className="topbar">
         <div className="topline">
-          <div className="brand">
-            <span className="brand-mark">
-              <Utensils size={15} />
-            </span>
-            <span>
-              Pocket<span className="brand-accent">Plate</span>
-            </span>
-          </div>
+          <div className="location">
+            <MapPin size={18} />
+            <div>
+              <b>Home</b>
+              <small>
+                {CONFIG.mock.location.split(" · ")[1]}, Bengaluru{" "}
+                <ChevronDown size={11} />
+              </small>
+            </div>
+          </div>{" "}
           <div className="header-tools">
-            {s.budget.on && (
-              <button
-                className="wallet-pill"
-                onClick={() => openSheet("spend")}
-              >
-                {approximateINR(summary.remaining)} left
-              </button>
-            )}
             <button
               className="icon-button"
               onClick={() => openSheet("assumptions")}
@@ -76,17 +70,23 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div className="location-budget">
-          <div className="location">
-            <MapPin size={16} />
-            <div>
-              <b>Home</b>
-              <small>
-                {CONFIG.mock.location.split(" · ")[1]}, Bengaluru{" "}
-                <ChevronDown size={11} />
-              </small>
-            </div>
-          </div>
+          <div className="brand">
+            <span className="brand-mark">
+              <Utensils size={15} />
+            </span>
+            <span>
+              Pocket<span className="brand-accent">Plate</span>
+            </span>
+          </div>{" "}
           <div className="header-budget">
+            {s.budget.on && (
+              <button
+                className="wallet-pill"
+                onClick={() => openSheet("spend")}
+              >
+                {approximateINR(summary.remaining)} left
+              </button>
+            )}
             <button
               className={"budget-toggle " + (s.budget.on ? "enabled" : "")}
               role="switch"
@@ -149,7 +149,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </NavLink>
         <button onClick={() => setToast("Outside demo scope")}>
           <ShoppingBasket size={21} />
-          <span>Instamart</span>
+          <span>Groceries</span>
         </button>
         <NavLink to="/dineout">
           <CalendarDays size={21} />
