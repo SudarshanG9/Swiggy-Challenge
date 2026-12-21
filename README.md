@@ -23,8 +23,8 @@ Open `dist/local-preview.html` directly in your browser. The generated preview i
 
 ## Features
 
-- Budget Mode: monthly/weekly spending plans, pacing, four styles, order allowances, local persistence.
-- All-in delivery pricing in integer paise. Fitting complete meals are ranked before over-cap options; independent breakfast, lunch, dinner and snack availability filters apply to each dish in a suggested basket.
+- Budget Mode: a weekly/monthly discretionary delivery budget and Simple, Medium or High price preference; actual spend and remaining balance are tracked without fixed order counts.
+- Catalog-driven delivery optimization: enumerate individually orderable mains/rice, menu combos and optional combinations; calculate all-in prices in integer paise, rank options within remaining balance and explicit requested limits, and update price bands from the current affordable catalog. Independent meal-time filters apply to every dish.
 - Constraint assistant: deterministic parser, removable filters and pre-filled group table plans.
 - Mock checkout: cart, fee breakdown, budget impact, idempotent simulated order, live ledger update.
 - Dineout: restaurant details, sample menus, independent mock table booking and optional Table Budget planning.
@@ -33,9 +33,9 @@ Open `dist/local-preview.html` directly in your browser. The generated preview i
 
 ## Test the complete demo
 
-1. Turn Budget Mode on; confirm ₹1,500 monthly on Standard pacing. Check ₹1,132 left and a ₹188 cap.
+1. Open Budget settings, enter ₹1,500 monthly and choose Simple. The sheet shows ₹1,132 left; the header shows only Budget on.
 2. Open Food. Ask Budget AI: `Veg high-protein dinner under ₹185 all-in`. Three venues fit.
-3. Open Roll & Bowl and add the suggested Paneer Roll + Lime Soda meal. Checkout total ₹174.03. Pay **only in the simulated UI**. Check ₹958 rounded balance, five orders and ₹191 cap.
+3. Open Roll & Bowl. The optimizer can recommend the individually orderable Paneer Roll, or open Other picks and choose Paneer Roll + Lime Soda for ₹174.03. Pay **only in the simulated UI**. Check ₹957.97 remaining in the confirmation and Budget settings.
 4. Ask: `Dineout for 4 friends (mixed) under ₹1,500`. Open Copper Table.
 5. Explore the three profiles and **View alternatives** (up to five per profile) or choose Custom. Add Paneer Makhani, Chicken Handi, Jeera Rice, and two Tandoori Roti. Subtotal ₹760; bill ₹798. Add the suggested ₹39 Masala Papad: bill ₹671.16 and actual saving ₹126.84.
 6. Reserve the table (mock). From Dineout, open a restaurant detail page and try Book Table without a meal plan. Open assumptions to see the fee rules and reset.
@@ -64,7 +64,7 @@ The unit runner uses Node's native TypeScript support and deterministic generate
 - `src/ui/`: mobile-first feature screens and sheets.
 - `tests/`: isolated engine, connector/store integration and browser scenario tests.
 
-See [DECISIONS.md](DECISIONS.md) for the locked prototype assumptions.
+See [DECISIONS.md](DECISIONS.md) for the prototype assumptions, and [BUDGET_FORECASTING.md](docs/BUDGET_FORECASTING.md) for the proposed forecasting design (not yet trained or implemented).
 
 ## Original visual assets
 
