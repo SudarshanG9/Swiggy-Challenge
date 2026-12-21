@@ -30,11 +30,12 @@ test("Dineout detail supports ordinary bookings independently of meal planning",
   await page.goto("/");
   await page.getByRole("link", { name: "Dineout", exact: true }).click();
   await page.getByRole("button", { name: "View Copper Table details" }).click();
+  const venue = page.locator(".venue-detail");
   await expect(
-    page.getByRole("heading", { name: "Copper Table" }),
+    venue.getByRole("heading", { name: "Copper Table" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Plan Table Budget" }),
+    venue.getByRole("button", { name: "Plan Table Budget" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Fewer guests" }).click();
   await page.getByRole("button", { name: "Book Table", exact: true }).click();

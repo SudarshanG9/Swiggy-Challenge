@@ -371,7 +371,7 @@ input::-webkit-outer-spin-button {
 }
 .disclaimer {
   margin: 25px 0 6px;
-  color: #747e76;
+  color: var(--muted);
   font-size: 10px;
   text-align: center;
   line-height: 1.45;

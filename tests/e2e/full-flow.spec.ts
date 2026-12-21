@@ -162,10 +162,10 @@ test("budget and cart persist, keyboard reset excludes text entry", async ({
   await input.fill("Dinner");
   await input.press("Shift+R");
   await expect(input).toHaveValue("DinnerR");
+  await page.getByRole("button", { name: "Close sheet" }).click();
   await expect(
     page.getByRole("switch", { name: "Budget Mode" }),
   ).toHaveAttribute("aria-checked", "true");
-  await page.getByRole("button", { name: "Close sheet" }).click();
   await page.locator("body").press("Shift+R");
   await expect(
     page.getByRole("switch", { name: "Budget Mode" }),
