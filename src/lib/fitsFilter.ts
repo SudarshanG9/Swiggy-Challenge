@@ -14,6 +14,8 @@ export interface Meal {
 const baseCategories = ["main", "rice", "combo"],
   sideCategories = ["side", "drink", "bread", "starter", "dessert"];
 export const dishPrice = (d: Dish) => d.deliveryPrice ?? d.price;
+export const availableForMeal = (d: Dish, f: Pick<Filters, "mealTime">) =>
+  !f.mealTime || d.mealTimes.includes(f.mealTime);
 export function cheapestCompleteMeal(
   r: DeliveryRestaurant,
   f: Filters,
@@ -24,8 +26,8 @@ export function cheapestCompleteMeal(
     !r.cuisines.some((c) => c.toLowerCase().includes(f.cuisine!.toLowerCase()))
   )
     return null;
-  const ok = r.menu.filter((d) =>
-    f.diet === "veg" ? d.diet === "veg" : f.diet === "nonveg" ? true : true,
+  const ok = r.menu.filter(
+    (d) => availableForMeal(d, f) && (f.diet !== "veg" || d.diet === "veg"),
   );
   let best: Meal | null = null;
   for (const m of ok.filter((d) => baseCategories.includes(d.category))) {
@@ -82,7 +84,10 @@ export function rankFeed(
     .filter(
       (x) =>
         x.meal !== null ||
-        (!filters.diet && !filters.tags.length && !filters.cuisine),
+        (!filters.diet &&
+          !filters.tags.length &&
+          !filters.cuisine &&
+          !filters.mealTime),
     )
     .sort(
       (a, b) =>

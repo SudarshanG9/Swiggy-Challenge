@@ -47,7 +47,10 @@ export function InfoDrawer({
             onChange={(e) => s.setStudentRewards(e.target.checked)}
           />
         </label>
-        <p>Coupons do not count toward the fit calculation.</p>
+        <p>
+          Coupons do not count toward the fit calculation. Meal categories are
+          sample menu availability, not live opening hours.
+        </p>
       </section>
       <section className="assumption-section">
         <h3>Dineout pricing</h3>

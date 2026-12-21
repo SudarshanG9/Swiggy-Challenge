@@ -24,6 +24,7 @@ export interface Dish {
   popularity: number;
   maxQty: number;
   tags: Tag[];
+  mealTimes: MealTime[];
   proteinG?: number;
 }
 export interface DeliveryConfig {

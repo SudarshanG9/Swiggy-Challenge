@@ -34,6 +34,11 @@
           "high_protein",
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 22
       },
       {
@@ -48,6 +53,12 @@
         "tags": [
           "light",
           "bestseller"
+        ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
         ],
         "proteinG": 0
       },
@@ -64,6 +75,11 @@
           "high_protein",
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 25
       },
       {
@@ -76,6 +92,11 @@
         "popularity": 0.87,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 12
       },
       {
@@ -88,6 +109,10 @@
         "popularity": 0.86,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 17
       },
       {
@@ -100,6 +125,10 @@
         "popularity": 0.85,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -112,6 +141,10 @@
         "popularity": 0.83,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -124,6 +157,11 @@
         "popularity": 0.82,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -136,6 +174,12 @@
         "popularity": 0.81,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 0
       },
       {
@@ -149,6 +193,12 @@
         "maxQty": 4,
         "tags": [
           "light"
+        ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
         ],
         "proteinG": 4
       },
@@ -164,6 +214,11 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 25
       },
       {
@@ -177,6 +232,10 @@
         "maxQty": 4,
         "tags": [
           "high_protein"
+        ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
         ],
         "proteinG": 28
       },
@@ -192,6 +251,10 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 24
       },
       {
@@ -206,6 +269,10 @@
         "tags": [
           "light"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 3
       },
       {
@@ -218,6 +285,10 @@
         "popularity": 0.73,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 10
       },
       {
@@ -230,6 +301,11 @@
         "popularity": 0.72,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -242,6 +318,10 @@
         "popularity": 0.7,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 18
       },
       {
@@ -254,6 +334,11 @@
         "popularity": 0.69,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -266,6 +351,12 @@
         "popularity": 0.68,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 7
       }
     ]
@@ -305,6 +396,10 @@
           "high_protein",
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 22
       },
       {
@@ -320,6 +415,10 @@
           "light",
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 18
       },
       {
@@ -334,6 +433,10 @@
         "tags": [
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -346,6 +449,11 @@
         "popularity": 0.87,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 12
       },
       {
@@ -358,6 +466,10 @@
         "popularity": 0.86,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 17
       },
       {
@@ -370,6 +482,10 @@
         "popularity": 0.85,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -382,6 +498,10 @@
         "popularity": 0.83,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -394,6 +514,11 @@
         "popularity": 0.82,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -406,6 +531,12 @@
         "popularity": 0.81,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 0
       },
       {
@@ -419,6 +550,12 @@
         "maxQty": 4,
         "tags": [
           "light"
+        ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
         ],
         "proteinG": 4
       },
@@ -434,6 +571,11 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 25
       },
       {
@@ -447,6 +589,10 @@
         "maxQty": 4,
         "tags": [
           "high_protein"
+        ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
         ],
         "proteinG": 28
       },
@@ -462,6 +608,10 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 24
       },
       {
@@ -476,6 +626,10 @@
         "tags": [
           "light"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 3
       },
       {
@@ -488,6 +642,10 @@
         "popularity": 0.73,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 10
       },
       {
@@ -500,6 +658,11 @@
         "popularity": 0.72,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -512,6 +675,10 @@
         "popularity": 0.7,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 18
       },
       {
@@ -524,6 +691,11 @@
         "popularity": 0.69,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -536,6 +708,12 @@
         "popularity": 0.68,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 7
       }
     ]
@@ -575,6 +753,11 @@
           "high_protein",
           "bestseller"
         ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 21
       },
       {
@@ -590,6 +773,10 @@
           "light",
           "bestseller"
         ],
+        "mealTimes": [
+          "breakfast",
+          "snack"
+        ],
         "proteinG": 12
       },
       {
@@ -604,6 +791,12 @@
         "tags": [
           "bestseller"
         ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -616,6 +809,11 @@
         "popularity": 0.87,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 12
       },
       {
@@ -628,6 +826,10 @@
         "popularity": 0.86,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 17
       },
       {
@@ -640,6 +842,10 @@
         "popularity": 0.85,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -652,6 +858,10 @@
         "popularity": 0.83,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -664,6 +874,11 @@
         "popularity": 0.82,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -676,6 +891,12 @@
         "popularity": 0.81,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 0
       },
       {
@@ -689,6 +910,12 @@
         "maxQty": 4,
         "tags": [
           "light"
+        ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
         ],
         "proteinG": 4
       },
@@ -704,6 +931,11 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 25
       },
       {
@@ -717,6 +949,10 @@
         "maxQty": 4,
         "tags": [
           "high_protein"
+        ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
         ],
         "proteinG": 28
       },
@@ -732,6 +968,10 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 24
       },
       {
@@ -746,6 +986,10 @@
         "tags": [
           "light"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 3
       },
       {
@@ -758,6 +1002,10 @@
         "popularity": 0.73,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 10
       },
       {
@@ -770,6 +1018,11 @@
         "popularity": 0.72,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -782,6 +1035,10 @@
         "popularity": 0.7,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 18
       },
       {
@@ -794,6 +1051,11 @@
         "popularity": 0.69,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -806,6 +1068,12 @@
         "popularity": 0.68,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 7
       }
     ]
@@ -845,6 +1113,11 @@
           "light",
           "bestseller"
         ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "snack"
+        ],
         "proteinG": 12
       },
       {
@@ -858,6 +1131,11 @@
         "maxQty": 4,
         "tags": [
           "bestseller"
+        ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "snack"
         ],
         "proteinG": 15
       },
@@ -873,6 +1151,12 @@
         "tags": [
           "bestseller"
         ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -885,6 +1169,11 @@
         "popularity": 0.87,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 12
       },
       {
@@ -897,6 +1186,10 @@
         "popularity": 0.86,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 17
       },
       {
@@ -909,6 +1202,10 @@
         "popularity": 0.85,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -921,6 +1218,10 @@
         "popularity": 0.83,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -933,6 +1234,11 @@
         "popularity": 0.82,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -945,6 +1251,12 @@
         "popularity": 0.81,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 0
       },
       {
@@ -958,6 +1270,12 @@
         "maxQty": 4,
         "tags": [
           "light"
+        ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
         ],
         "proteinG": 4
       },
@@ -973,6 +1291,11 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 25
       },
       {
@@ -986,6 +1309,10 @@
         "maxQty": 4,
         "tags": [
           "high_protein"
+        ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
         ],
         "proteinG": 28
       },
@@ -1001,6 +1328,10 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 24
       },
       {
@@ -1015,6 +1346,10 @@
         "tags": [
           "light"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 3
       },
       {
@@ -1027,6 +1362,10 @@
         "popularity": 0.73,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 10
       },
       {
@@ -1039,6 +1378,11 @@
         "popularity": 0.72,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1051,6 +1395,10 @@
         "popularity": 0.7,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 18
       },
       {
@@ -1063,6 +1411,11 @@
         "popularity": 0.69,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1075,6 +1428,12 @@
         "popularity": 0.68,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 7
       }
     ]
@@ -1114,6 +1473,10 @@
           "high_protein",
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 25
       },
       {
@@ -1127,6 +1490,10 @@
         "maxQty": 4,
         "tags": [
           "bestseller"
+        ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
         ],
         "proteinG": 12
       },
@@ -1142,6 +1509,10 @@
         "tags": [
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -1154,6 +1525,11 @@
         "popularity": 0.87,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 12
       },
       {
@@ -1166,6 +1542,10 @@
         "popularity": 0.86,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 17
       },
       {
@@ -1178,6 +1558,10 @@
         "popularity": 0.85,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -1190,6 +1574,10 @@
         "popularity": 0.83,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -1202,6 +1590,11 @@
         "popularity": 0.82,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1214,6 +1607,12 @@
         "popularity": 0.81,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 0
       },
       {
@@ -1227,6 +1626,12 @@
         "maxQty": 4,
         "tags": [
           "light"
+        ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
         ],
         "proteinG": 4
       },
@@ -1242,6 +1647,11 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 25
       },
       {
@@ -1255,6 +1665,10 @@
         "maxQty": 4,
         "tags": [
           "high_protein"
+        ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
         ],
         "proteinG": 28
       },
@@ -1270,6 +1684,10 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 24
       },
       {
@@ -1284,6 +1702,10 @@
         "tags": [
           "light"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 3
       },
       {
@@ -1296,6 +1718,10 @@
         "popularity": 0.73,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 10
       },
       {
@@ -1308,6 +1734,11 @@
         "popularity": 0.72,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1320,6 +1751,10 @@
         "popularity": 0.7,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 18
       },
       {
@@ -1332,6 +1767,11 @@
         "popularity": 0.69,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1344,6 +1784,12 @@
         "popularity": 0.68,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 7
       }
     ]
@@ -1382,6 +1828,10 @@
         "tags": [
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 17
       },
       {
@@ -1395,6 +1845,10 @@
         "maxQty": 4,
         "tags": [
           "bestseller"
+        ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
         ],
         "proteinG": 8
       },
@@ -1410,6 +1864,10 @@
         "tags": [
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -1422,6 +1880,11 @@
         "popularity": 0.87,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 12
       },
       {
@@ -1434,6 +1897,10 @@
         "popularity": 0.86,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 17
       },
       {
@@ -1446,6 +1913,10 @@
         "popularity": 0.85,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -1458,6 +1929,10 @@
         "popularity": 0.83,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -1470,6 +1945,11 @@
         "popularity": 0.82,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1482,6 +1962,12 @@
         "popularity": 0.81,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 0
       },
       {
@@ -1495,6 +1981,12 @@
         "maxQty": 4,
         "tags": [
           "light"
+        ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
         ],
         "proteinG": 4
       },
@@ -1510,6 +2002,11 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 25
       },
       {
@@ -1523,6 +2020,10 @@
         "maxQty": 4,
         "tags": [
           "high_protein"
+        ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
         ],
         "proteinG": 28
       },
@@ -1538,6 +2039,10 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 24
       },
       {
@@ -1552,6 +2057,10 @@
         "tags": [
           "light"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 3
       },
       {
@@ -1564,6 +2073,10 @@
         "popularity": 0.73,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 10
       },
       {
@@ -1576,6 +2089,11 @@
         "popularity": 0.72,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1588,6 +2106,10 @@
         "popularity": 0.7,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 18
       },
       {
@@ -1600,6 +2122,11 @@
         "popularity": 0.69,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1612,6 +2139,12 @@
         "popularity": 0.68,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 7
       }
     ]
@@ -1650,6 +2183,10 @@
         "tags": [
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 12
       },
       {
@@ -1665,6 +2202,10 @@
           "high_protein",
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 25
       },
       {
@@ -1679,6 +2220,11 @@
         "tags": [
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1691,6 +2237,11 @@
         "popularity": 0.87,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 12
       },
       {
@@ -1703,6 +2254,10 @@
         "popularity": 0.86,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 17
       },
       {
@@ -1715,6 +2270,10 @@
         "popularity": 0.85,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -1727,6 +2286,10 @@
         "popularity": 0.83,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -1739,6 +2302,11 @@
         "popularity": 0.82,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1751,6 +2319,12 @@
         "popularity": 0.81,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 0
       },
       {
@@ -1764,6 +2338,12 @@
         "maxQty": 4,
         "tags": [
           "light"
+        ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
         ],
         "proteinG": 4
       },
@@ -1779,6 +2359,11 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 25
       },
       {
@@ -1792,6 +2377,10 @@
         "maxQty": 4,
         "tags": [
           "high_protein"
+        ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
         ],
         "proteinG": 28
       },
@@ -1807,6 +2396,10 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 24
       },
       {
@@ -1821,6 +2414,10 @@
         "tags": [
           "light"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 3
       },
       {
@@ -1833,6 +2430,10 @@
         "popularity": 0.73,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 10
       },
       {
@@ -1845,6 +2446,11 @@
         "popularity": 0.72,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1857,6 +2463,10 @@
         "popularity": 0.7,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 18
       },
       {
@@ -1869,6 +2479,11 @@
         "popularity": 0.69,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1881,6 +2496,12 @@
         "popularity": 0.68,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 7
       }
     ]
@@ -1920,6 +2541,10 @@
           "high_protein",
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 30
       },
       {
@@ -1935,6 +2560,11 @@
           "high_protein",
           "bestseller"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 23
       },
       {
@@ -1949,6 +2579,12 @@
         "tags": [
           "bestseller"
         ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -1961,6 +2597,11 @@
         "popularity": 0.87,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 12
       },
       {
@@ -1973,6 +2614,10 @@
         "popularity": 0.86,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 17
       },
       {
@@ -1985,6 +2630,10 @@
         "popularity": 0.85,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -1997,6 +2646,10 @@
         "popularity": 0.83,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 8
       },
       {
@@ -2009,6 +2662,11 @@
         "popularity": 0.82,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -2021,6 +2679,12 @@
         "popularity": 0.81,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 0
       },
       {
@@ -2034,6 +2698,12 @@
         "maxQty": 4,
         "tags": [
           "light"
+        ],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
         ],
         "proteinG": 4
       },
@@ -2049,6 +2719,11 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 25
       },
       {
@@ -2062,6 +2737,10 @@
         "maxQty": 4,
         "tags": [
           "high_protein"
+        ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
         ],
         "proteinG": 28
       },
@@ -2077,6 +2756,10 @@
         "tags": [
           "high_protein"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 24
       },
       {
@@ -2091,6 +2774,10 @@
         "tags": [
           "light"
         ],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 3
       },
       {
@@ -2103,6 +2790,10 @@
         "popularity": 0.73,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 10
       },
       {
@@ -2115,6 +2806,11 @@
         "popularity": 0.72,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -2127,6 +2823,10 @@
         "popularity": 0.7,
         "maxQty": 6,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner"
+        ],
         "proteinG": 18
       },
       {
@@ -2139,6 +2839,11 @@
         "popularity": 0.69,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 8
       },
       {
@@ -2151,6 +2856,12 @@
         "popularity": 0.68,
         "maxQty": 4,
         "tags": [],
+        "mealTimes": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ],
         "proteinG": 7
       }
     ]

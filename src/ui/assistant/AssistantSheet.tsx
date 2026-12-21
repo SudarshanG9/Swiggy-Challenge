@@ -122,6 +122,7 @@ export function AssistantSheet({
               (cap !== undefined
                 ? " under " + formatINR(cap) + " " + basis
                 : " matching your request") +
+              (c.mealTime ? " for " + c.mealTime : "") +
               ".",
             matches: matches.slice(0, 2),
           });

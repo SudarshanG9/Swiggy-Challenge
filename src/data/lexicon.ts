@@ -12,7 +12,6 @@ export const CUISINES = [
   "thali",
   "hyderabadi",
   "grill",
-  "breakfast",
 ];
 export const PEOPLE_WORDS: Record<string, number> = {
   one: 1,

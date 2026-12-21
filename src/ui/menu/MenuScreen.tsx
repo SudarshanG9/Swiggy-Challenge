@@ -6,7 +6,11 @@ import {
   selectBudget,
   selectDeliveryConfig,
 } from "../../store/index.ts";
-import { cheapestCompleteMeal, dishPrice } from "../../lib/fitsFilter.ts";
+import {
+  availableForMeal,
+  cheapestCompleteMeal,
+  dishPrice,
+} from "../../lib/fitsFilter.ts";
 import { formatINR } from "../../lib/money.ts";
 import { effectiveCap } from "../../lib/constraints/apply.ts";
 import {
@@ -70,6 +74,7 @@ export default function MenuScreen() {
   }
   const list = r.menu.filter(
     (d) =>
+      availableForMeal(d, s.filters) &&
       (!vegOnly || d.diet === "veg") &&
       d.name.toLowerCase().includes(search.toLowerCase()),
   );
@@ -120,6 +125,17 @@ export default function MenuScreen() {
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
+      {s.filters.mealTime && (
+        <div className="flex-between">
+          <p className="small muted">Showing {s.filters.mealTime} menu items</p>
+          <button
+            className="text-button"
+            onClick={() => s.updateFilter({ mealTime: undefined })}
+          >
+            Show full menu
+          </button>
+        </div>
+      )}
       <button
         className={"chip " + (vegOnly ? "selected" : "")}
         onClick={() => setVegOnly((v) => !v)}
@@ -129,7 +145,7 @@ export default function MenuScreen() {
       {list.length === 0 ? (
         <StatusPanel
           title="No dishes found"
-          description="Try another search."
+          description="Try another search or show the full menu."
         />
       ) : (
         categories.map((cat) => (

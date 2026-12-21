@@ -187,6 +187,27 @@ export default function FoodFeed() {
           </button>
         )}
       </div>
+      <div className="filter-row" aria-label="Meal categories">
+        {(["breakfast", "lunch", "dinner", "snack"] as const).map(
+          (mealTime) => (
+            <button
+              key={mealTime}
+              className={
+                "chip " + (s.filters.mealTime === mealTime ? "selected" : "")
+              }
+              aria-pressed={s.filters.mealTime === mealTime}
+              onClick={() =>
+                s.updateFilter({
+                  mealTime:
+                    s.filters.mealTime === mealTime ? undefined : mealTime,
+                })
+              }
+            >
+              {mealTime[0].toUpperCase() + mealTime.slice(1)}
+            </button>
+          ),
+        )}
+      </div>
       <ConstraintPills />
       <div className="section-heading">
         <h2>

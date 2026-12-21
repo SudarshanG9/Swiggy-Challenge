@@ -25,3 +25,50 @@ it("seeds the planned number of delivery restaurants and matches the demo", () =
   );
   assert.equal(veg.filter((x) => x.status?.kind === "fits").length, 3);
 });
+
+it("applies breakfast, dinner and cuisine as independent constraints to every basket item", () => {
+  const breakfast = rankFeed(
+    rs,
+    { tags: [], mealTime: "breakfast" },
+    CONFIG.delivery,
+    30000,
+  );
+  assert.deepEqual(
+    breakfast.map((x) => x.r.id),
+    ["south", "garden"],
+  );
+  assert.ok(
+    breakfast.every((x) =>
+      x.meal?.dishes.every((d) => d.mealTimes.includes("breakfast")),
+    ),
+  );
+  const dinner = rankFeed(
+    rs,
+    { tags: [], mealTime: "dinner" },
+    CONFIG.delivery,
+    30000,
+  );
+  assert.ok(dinner.some((x) => x.r.id === "biryani"));
+  assert.ok(
+    dinner.every((x) =>
+      x.meal?.dishes.every((d) => d.mealTimes.includes("dinner")),
+    ),
+  );
+  assert.equal(
+    rankFeed(
+      rs,
+      { tags: [], cuisine: "biryani", mealTime: "breakfast" },
+      CONFIG.delivery,
+      30000,
+    ).length,
+    0,
+  );
+  assert.equal(
+    cheapestCompleteMeal(
+      rs[0],
+      { tags: [], mealTime: "breakfast" },
+      CONFIG.delivery,
+    ),
+    null,
+  );
+});

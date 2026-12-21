@@ -4,6 +4,24 @@ const write = (name, v) =>
     "src/data/" + name + ".json",
     JSON.stringify(v, null, 2) + "\n",
   );
+// Explicit sample menu categories, not live restaurant opening hours.
+const mealTimesFor = (prefix, name, category) => {
+  if (category === "drink") return ["breakfast", "lunch", "dinner", "snack"];
+  if (name === "Idli Sambar") return ["breakfast", "snack"];
+  if (name === "Pesarattu & Sambar") return ["breakfast", "lunch", "dinner"];
+  if (prefix === "garden" && /Sandwich|Grilled Cheese/.test(name)) {
+    return ["breakfast", "lunch", "snack"];
+  }
+  if (
+    /Roll|Wrap/.test(name) ||
+    category === "dessert" ||
+    category === "starter" ||
+    name === "Masala Fries"
+  ) {
+    return ["lunch", "dinner", "snack"];
+  }
+  return ["lunch", "dinner"];
+};
 const dish = (
   prefix,
   index,
@@ -23,6 +41,7 @@ const dish = (
     ...extra,
     ...(index < 3 ? ["bestseller"] : []),
   ],
+  mealTimes: mealTimesFor(prefix, name, category),
   proteinG: protein,
 });
 const extras = [

@@ -20,6 +20,13 @@ export const dishSchema = z.object({
   popularity: z.number().min(0).max(1),
   maxQty: z.number().int().positive(),
   tags: z.array(z.enum(["high_protein", "light", "bestseller", "spicy"])),
+  mealTimes: z
+    .array(z.enum(["breakfast", "lunch", "dinner", "snack"]))
+    .min(1)
+    .refine(
+      (times) => new Set(times).size === times.length,
+      "Meal categories must be unique",
+    ),
   proteinG: z.number().nonnegative().optional(),
 });
 const menu = z

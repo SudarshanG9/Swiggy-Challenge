@@ -36,6 +36,14 @@ it("validates all seeded catalog data and constraint parsing", async () => {
     150000,
   );
   assert.equal(parse("pizza below 250 before tax").capBasis, "menu");
+  const breakfast = apply(parse("Breakfast under ₹250"));
+  assert.equal(breakfast.mealTime, "breakfast");
+  assert.equal(breakfast.cuisine, undefined);
+  assert.deepEqual(
+    rankFeed(rs, breakfast, CONFIG.delivery, 25000).map((x) => x.r.id),
+    ["south", "garden"],
+  );
+  assert.equal(parse("South Indian breakfast").cuisine, "south indian");
 });
 it("propagates mock checkout to wallet, cart and ledger exactly once", async () => {
   const adapter = new MockConnector(0),
@@ -117,15 +125,13 @@ it("persists budget settings and validates a table reservation exactly once", as
       { dish: v.menu[7], qty: 2 },
       { dish: v.menu[8], qty: 1 },
     ];
-  restored
-    .getState()
-    .setTable({
-      venueId: v.id,
-      budget: 150000,
-      people: 4,
-      diet: "mixed",
-      lines,
-    });
+  restored.getState().setTable({
+    venueId: v.id,
+    budget: 150000,
+    people: 4,
+    diet: "mixed",
+    lines,
+  });
   const results = await Promise.all([
     restored.getState().reserve("19:30"),
     restored.getState().reserve("19:30"),
