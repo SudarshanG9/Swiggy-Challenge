@@ -157,3 +157,28 @@ it("recalculates every delivery fee when student rewards change and rejects inva
   assert.equal(next.delivery, 3500);
   assert.throws(() => parse("Dineout for 12 friends under ₹1500"));
 });
+
+it("books a table without a meal plan, separately from a planned reservation", async () => {
+  const s = createAppStore(new MockConnector(0));
+  await s.getState().loadCatalog();
+  const v = s.getState().venues[1];
+  const initialTable = structuredClone(s.getState().table);
+  assert.equal(
+    await s.getState().reserve("19:30", { venueId: v.id, guests: 0 }),
+    false,
+  );
+  assert.equal(
+    await s.getState().reserve("01:00", { venueId: v.id, guests: 3 }),
+    false,
+  );
+  const direct = await Promise.all([
+    s.getState().reserve("19:30", { venueId: v.id, guests: 3 }),
+    s.getState().reserve("19:30", { venueId: v.id, guests: 3 }),
+  ]);
+  assert.deepEqual(direct, [true, false]);
+  assert.equal(s.getState().lastBooking?.mode, "direct");
+  assert.equal(s.getState().lastBooking?.total, null);
+  assert.equal(s.getState().lastBooking?.guests, 3);
+  assert.deepEqual(s.getState().table, initialTable);
+  assert.equal(s.getState().ledger.length, 2);
+});

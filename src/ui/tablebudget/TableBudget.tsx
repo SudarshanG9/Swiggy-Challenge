@@ -30,6 +30,7 @@ import {
   StatusPanel,
 } from "../common/Primitives";
 import { Sheet } from "../common/Sheet";
+import { ReservationSheet } from "../dineout/ReservationSheet";
 import TableSolverWorker from "../../lib/tableSolver.worker.ts?worker&inline";
 export default function TableBudget() {
   const { venueId } = useParams(),
@@ -42,8 +43,7 @@ export default function TableBudget() {
     [custom, setCustom] = useState(false),
     [swapId, setSwapId] = useState<string | null>(null),
     [addOpen, setAddOpen] = useState(false),
-    [bookingOpen, setBookingOpen] = useState(false),
-    [slot, setSlot] = useState("19:30");
+    [bookingOpen, setBookingOpen] = useState(false);
   const [amount, setAmount] = useState(String(t.budget / 100));
   useEffect(() => setAmount(String(t.budget / 100)), [t.budget]);
   useEffect(() => {
@@ -132,7 +132,7 @@ export default function TableBudget() {
   const lines: Line[] = t.lines;
   return (
     <div className="table-content">
-      <BackTitle title="Table Budget" to="/dineout" />
+      <BackTitle title="Table Budget" to={"/dineout/" + v.id} />
       <div className="table-heading">
         <span className="eyebrow">GROUP PLAN</span>
         <h1>{v.name}</h1>
@@ -434,52 +434,14 @@ export default function TableBudget() {
           </div>
         ))}
       </Sheet>
-      <Sheet
+      <ReservationSheet
         open={bookingOpen}
-        onClose={() => {
-          if (!s.pending) setBookingOpen(false);
-        }}
-        title="Confirm mock reservation"
-        description="Select an illustrative slot. No real booking will be made."
-      >
-        <h3>
-          {v.name} · {t.people} guests
-        </h3>
-        <p className="muted">Estimated bill: {formatINR(result.bill.total)}</p>
-        <div className="chips">
-          {[
-            ["18:30", "6:30 PM"],
-            ["19:30", "7:30 PM"],
-            ["20:00", "8:00 PM"],
-          ].map(([id, label]) => (
-            <button
-              disabled={!!s.pending}
-              className={slot === id ? "selected" : ""}
-              key={id}
-              onClick={() => setSlot(id)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        {s.error && (
-          <p className="warning" role="alert">
-            {s.error}
-          </p>
-        )}
-        <button
-          className="primary-button full"
-          disabled={!!s.pending}
-          onClick={async () => {
-            if (await s.reserve(slot)) {
-              setBookingOpen(false);
-              nav("/dineout/confirmation");
-            }
-          }}
-        >
-          {s.pending ? "Reserving…" : "Confirm reservation (demo)"}
-        </button>
-      </Sheet>
+        onClose={() => setBookingOpen(false)}
+        venueId={v.id}
+        venueName={v.name}
+        guests={t.people}
+        estimate={result.bill.total}
+      />
     </div>
   );
 }
@@ -502,8 +464,14 @@ export function TableConfirmation() {
           <p>
             {b.guests} guests · {b.slot}
           </p>
-          <b className="display-amount">{formatINR(b.total)}</b>
-          <p>Estimated table bill</p>
+          {b.total !== null ? (
+            <>
+              <b className="display-amount">{formatINR(b.total)}</b>
+              <p>Estimated table bill</p>
+            </>
+          ) : (
+            <p>Table only · choose food at the restaurant.</p>
+          )}
           <div className="confirmation-code">{b.id}</div>
         </section>
       )}

@@ -62,7 +62,13 @@ export default function DineoutFeed() {
         <div className="restaurant-list">
           {venues.map((v) => (
             <article className="venue-card" key={v.id}>
-              <FoodPhoto image={v.id} />
+              <button
+                className="venue-photo-link"
+                aria-label={"View " + v.name + " details"}
+                onClick={() => nav("/dineout/" + v.id)}
+              >
+                <FoodPhoto image={v.id} />
+              </button>
               <div className="venue-details">
                 <div className="flex-between">
                   <h3>{v.name}</h3>
@@ -73,15 +79,23 @@ export default function DineoutFeed() {
                   {formatINR(v.costForTwo)} for two
                 </p>
                 <div className="dine-offer">{v.offerLabel} · illustrative</div>
-                <button
-                  className="primary-button full"
-                  onClick={() => {
-                    s.setTable({ venueId: v.id, profile: null, lines: [] });
-                    nav("/dineout/table/" + v.id);
-                  }}
-                >
-                  Plan Table Budget <ArrowRight size={16} />
-                </button>
+                <div className="venue-actions">
+                  <button
+                    className="primary-button"
+                    onClick={() => nav("/dineout/" + v.id)}
+                  >
+                    View details <ArrowRight size={16} />
+                  </button>
+                  <button
+                    className="secondary-button"
+                    onClick={() => {
+                      s.setTable({ venueId: v.id, profile: null, lines: [] });
+                      nav("/dineout/table/" + v.id);
+                    }}
+                  >
+                    Plan Table Budget
+                  </button>
+                </div>
               </div>
             </article>
           ))}

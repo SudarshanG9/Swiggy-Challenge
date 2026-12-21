@@ -59,8 +59,9 @@ export interface AppState {
     id: string;
     venue: string;
     guests: number;
-    total: number;
+    total: number | null;
     slot: string;
+    mode: "plan" | "direct";
   } | null;
   error: string;
   loadCatalog: () => Promise<void>;
@@ -74,7 +75,10 @@ export interface AppState {
   clearCart: () => void;
   placeOrder: () => Promise<boolean>;
   setTable: (part: Partial<TableState>) => void;
-  reserve: (slot: string) => Promise<boolean>;
+  reserve: (
+    slot: string,
+    direct?: { venueId: string; guests: number },
+  ) => Promise<boolean>;
   setStudentRewards: (value: boolean) => void;
   clearError: () => void;
   reset: () => void;
@@ -264,20 +268,30 @@ export function createAppStore(
         },
         setTable: (part) =>
           set((s) => (s.pending ? {} : { table: { ...s.table, ...part } })),
-        reserve: async (slot) => {
+        reserve: async (slot, direct) => {
           const s = get(),
-            venue = s.venues.find((v) => v.id === s.table.venueId);
+            venue = s.venues.find(
+              (v) => v.id === (direct?.venueId ?? s.table.venueId),
+            ),
+            guests = direct?.guests ?? s.table.people;
           if (s.pending || !venue) return false;
-          const p = {
-            budget: s.table.budget,
-            people: s.table.people,
-            diet: s.table.diet,
-            cfg: venue.dineIn,
-          };
-          const result = evaluateEdit(s.table.lines, p);
-          if (!result.valid) {
-            set({ error: result.messages.join(". ") });
+          if (!Number.isInteger(guests) || guests < 1 || guests > 8) {
+            set({ error: "Choose 1–8 guests" });
             return false;
+          }
+          let total: number | null = null;
+          if (!direct) {
+            const result = evaluateEdit(s.table.lines, {
+              budget: s.table.budget,
+              people: guests,
+              diet: s.table.diet,
+              cfg: venue.dineIn,
+            });
+            if (!result.valid) {
+              set({ error: result.messages.join(". ") });
+              return false;
+            }
+            total = result.bill.total;
           }
           const current = generation;
           set({ pending: "table", error: "" });
@@ -291,7 +305,7 @@ export function createAppStore(
             const { orderId } = await adapter.book_table({
               restaurantId: venue.id,
               slotId: slot,
-              guests: p.people,
+              guests,
               requestId: crypto.randomUUID(),
             });
             if (current !== generation) return false;
@@ -300,8 +314,9 @@ export function createAppStore(
               lastBooking: {
                 id: orderId,
                 venue: venue.name,
-                guests: p.people,
-                total: result.bill.total,
+                guests,
+                total,
+                mode: direct ? "direct" : "plan",
                 slot,
               },
             });
