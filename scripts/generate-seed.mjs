@@ -270,7 +270,7 @@ write("seed", {
     configured: false,
     total: 150000,
     period: "monthly",
-    plan: "standard",
+    preference: "medium",
   },
   ledger: [
     { id: "ORD-001", total: 19400, day: 2, restaurant: "Seed order" },

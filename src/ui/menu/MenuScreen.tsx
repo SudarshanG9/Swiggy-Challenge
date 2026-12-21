@@ -1,18 +1,10 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Search, CheckCircle2, ArrowRight, Clock3 } from "lucide-react";
-import {
-  useAppStore,
-  selectBudget,
-  selectDeliveryConfig,
-} from "../../store/index.ts";
-import {
-  availableForMeal,
-  cheapestCompleteMeal,
-  dishPrice,
-} from "../../lib/fitsFilter.ts";
+import { useAppStore, selectFoodFeed } from "../../store/index.ts";
+import { availableForMeal, dishPrice } from "../../lib/fitsFilter.ts";
 import { formatINR } from "../../lib/money.ts";
-import { effectiveCap } from "../../lib/constraints/apply.ts";
+import type { Meal } from "../../lib/fitsFilter.ts";
 import {
   BackTitle,
   FoodPhoto,
@@ -27,15 +19,15 @@ export default function MenuScreen() {
     s = useAppStore(),
     nav = useNavigate(),
     [search, setSearch] = useState(""),
-    [vegOnly, setVegOnly] = useState(false);
-  const r = s.restaurants.find((r) => r.id === restaurantId),
-    summary = selectBudget(s);
-  const meal = useMemo(
-    () =>
-      r ? cheapestCompleteMeal(r, s.filters, selectDeliveryConfig(s)) : null,
-    [r, s.filters, s.studentRewards],
+    [vegOnly, setVegOnly] = useState(false),
+    [showAlternatives, setShowAlternatives] = useState(false);
+  const r = s.restaurants.find((r) => r.id === restaurantId);
+  const recommendation = selectFoodFeed(s).find(
+    (row) => row.r.id === restaurantId,
   );
-  const cap = effectiveCap(s.filters, s.budget.on ? summary.cap : undefined);
+  const meal = recommendation?.meal;
+  const alternatives = recommendation?.alternatives ?? [];
+  const canSuggest = recommendation?.status?.kind === "fits";
   if (!r)
     return s.catalogStatus === "loading" || s.catalogStatus === "idle" ? (
       <Shimmer />
@@ -60,8 +52,7 @@ export default function MenuScreen() {
       return;
     s.addDish(r!.id, id, delta);
   }
-  function addMeal() {
-    if (!meal) return;
+  function addMeal(choice: Meal) {
     if (
       otherCart &&
       !window.confirm("Replace the current demo cart with this meal?")
@@ -69,7 +60,7 @@ export default function MenuScreen() {
       return;
     s.setMeal(
       r!.id,
-      meal.dishes.map((d) => d.id),
+      choice.dishes.map((d) => d.id),
     );
   }
   const list = r.menu.filter(
@@ -95,19 +86,50 @@ export default function MenuScreen() {
           </small>
         </div>
       </section>
-      {meal && cap !== undefined && (
+      {meal && canSuggest && (
         <section className="meal-suggestion">
           <div className="flex-between">
             <span className="pill success">
-              <CheckCircle2 size={14} /> Suggested complete meal
+              <CheckCircle2 size={14} /> Suggested order
             </span>
             <b>{formatINR(meal.total)} all-in</b>
           </div>
           <h3>{meal.dishes.map((d) => d.name).join(" + ")}</h3>
           <p>Includes delivery, packaging, GST and platform fees.</p>
-          <button className="primary-button" onClick={addMeal}>
-            Add suggested meal <ArrowRight size={16} />
+          <button className="primary-button" onClick={() => addMeal(meal)}>
+            Add suggested order <ArrowRight size={16} />
           </button>
+          {alternatives.length > 0 && (
+            <div className="budget-menu-alternatives">
+              <button
+                className="text-button"
+                aria-expanded={showAlternatives}
+                onClick={() => setShowAlternatives((x) => !x)}
+              >
+                {showAlternatives ? "Hide other picks" : "Other picks"}
+              </button>
+              {showAlternatives &&
+                alternatives.map((option) => (
+                  <div
+                    className="budget-menu-option"
+                    key={option.dishes.map((d) => d.id).join("|")}
+                  >
+                    <div>
+                      <b>{formatINR(option.total)} all-in</b>
+                      <p className="small">
+                        {option.dishes.map((d) => d.name).join(" + ")}
+                      </p>
+                    </div>
+                    <button
+                      className="secondary-button"
+                      onClick={() => addMeal(option)}
+                    >
+                      Add
+                    </button>
+                  </div>
+                ))}
+            </div>
+          )}
         </section>
       )}
       {otherCart && (

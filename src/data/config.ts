@@ -14,12 +14,8 @@ export const CONFIG = {
     serviceChargeBps: 0,
     studentDiscount: { bps: 2000, minSubtotal: 79900 },
   } satisfies DineInConfig,
-  plan: { typicalOrder: 18800, buffer: 0, weeksPerMonth: 4 },
-  styles: {
-    many_small: { capMult: 0.8 },
-    fewer_bigger: { capMult: 1.6 },
-    weekend_splurge: { weekendMult: 1.5, weekdayMult: 0.7 },
-  },
+  // Price preferences are percentiles of actual affordable menu combinations.
+  preferences: { simple: 0.25, medium: 0.6, high: 1 },
   portions: {
     starter: 2,
     main: 2,
@@ -30,7 +26,6 @@ export const CONFIG = {
     drink: 1,
     combo: 1,
   },
-  pacing: { fastAbove: 1.1, slowBelow: 0.7 },
   mock: {
     latency: 400,
     location: "Home · Banashankari",

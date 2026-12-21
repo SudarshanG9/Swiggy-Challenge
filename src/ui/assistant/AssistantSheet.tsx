@@ -2,20 +2,16 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Sparkles, Send, ArrowRight, CheckCircle2, Mic } from "lucide-react";
 import { Sheet } from "../common/Sheet";
-import {
-  useAppStore,
-  selectBudget,
-  selectDeliveryConfig,
-} from "../../store/index.ts";
+import { useAppStore, selectFoodFeed } from "../../store/index.ts";
 import { parse } from "../../lib/constraints/parse.ts";
-import { apply, effectiveCap } from "../../lib/constraints/apply.ts";
-import { rankFeed, type Meal } from "../../lib/fitsFilter.ts";
+import { apply } from "../../lib/constraints/apply.ts";
+import { type Meal } from "../../lib/fitsFilter.ts";
 import { formatINR } from "../../lib/money.ts";
 import { FoodPhoto } from "../common/Primitives";
 import type { DeliveryRestaurant } from "../../lib/types.ts";
 const suggestions = [
   "Veg high-protein dinner under ₹185 all-in",
-  "Something light that keeps me on track this week",
+  "Find options within my budget",
   "Dineout for 4 friends (mixed) under ₹1,500",
 ];
 interface Reply {
@@ -87,19 +83,18 @@ export function AssistantSheet({
           nav("/dineout/table/" + venue.id + "?sheet=assistant");
         } else if (c.intent === "FOOD_FILTER") {
           const f = apply(c);
+          if (f.useBudget && !current.budget.on && f.cap === undefined) {
+            setReply({
+              query: q,
+              text: "Turn on Budget Mode or give me an explicit spending limit to find matching options.",
+            });
+            return;
+          }
           current.setFilters(f);
-          const cap = effectiveCap(
-            f,
-            current.budget.on ? selectBudget(current).cap : undefined,
-          );
-          const feed = rankFeed(
-            current.restaurants,
-            f,
-            selectDeliveryConfig(current),
-            cap,
-          );
+          const cap = f.cap;
+          const feed = selectFoodFeed(current, f);
           const matches = feed.filter(
-            (x) => cap === undefined || x.status?.kind === "fits",
+            (x) => x.meal !== null && (!x.status || x.status.kind === "fits"),
           );
           const diet =
             c.diet === "veg"
@@ -121,7 +116,9 @@ export function AssistantSheet({
               "places" +
               (cap !== undefined
                 ? " under " + formatINR(cap) + " " + basis
-                : " matching your request") +
+                : current.budget.on
+                  ? " within your remaining budget"
+                  : " matching your request") +
               (c.mealTime ? " for " + c.mealTime : "") +
               ".",
             matches: matches.slice(0, 2),

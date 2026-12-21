@@ -2081,3 +2081,119 @@ input::-webkit-outer-spin-button {
     padding-inline: 5px;
   }
 }
+
+/* Budget is a compact opt-in control. Amounts and history live in its sheet. */
+.budget-toggle.enabled {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.budget-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: 2px;
+}
+.home-budget-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 12px;
+}
+.home-budget-row > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.home-budget-row p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  margin-top: 3px;
+}
+.home-budget-row button {
+  flex-shrink: 0;
+}
+.budget-row-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--orange-soft);
+  color: var(--orange);
+  flex-shrink: 0;
+}
+.preference-control {
+  display: grid;
+  gap: 9px;
+}
+.budget-summary-panel {
+  display: grid;
+  gap: 9px;
+  background: #f8f9f8;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 13px;
+}
+.budget-summary-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.budget-summary-amount {
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+.market-description {
+  line-height: 1.45;
+}
+.history-toggle {
+  justify-content: flex-start;
+}
+.budget-fit-label {
+  font-size: 11px;
+  font-weight: 600;
+}
+.restaurant-card .fit-footer {
+  background: #f4f8f5;
+  padding: 8px 12px;
+}
+.restaurant-card .over-footer {
+  background: #fafafa;
+  padding: 8px 12px;
+}
+.checkout-budget-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 12px;
+  background: #f3f5f4;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.checkout-budget-note.warning {
+  background: #fff7ed;
+  color: #934911;
+}
+.budget-menu-alternatives {
+  margin-top: 7px;
+}
+.budget-menu-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 9px;
+  border-top: 1px solid var(--border);
+}
+.budget-menu-option > div {
+  flex: 1;
+  min-width: 0;
+}
+.budget-menu-option button {
+  flex-shrink: 0;
+}

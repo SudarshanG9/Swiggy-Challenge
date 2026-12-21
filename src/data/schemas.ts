@@ -85,7 +85,7 @@ export const constraintSchema = z.object({
   mealTime: z.enum(["breakfast", "lunch", "dinner", "snack"]).optional(),
   capAllIn: money.positive().optional(),
   capBasis: z.enum(["allin", "menu"]).optional(),
-  useAllowance: z.boolean().optional(),
+  useBudget: z.boolean().optional(),
   people: z.number().int().min(1).max(8).optional(),
   budget: money.positive().optional(),
 });
@@ -96,7 +96,7 @@ export const seedSchema = z.object({
     configured: z.boolean(),
     total: money,
     period: z.enum(["weekly", "monthly"]),
-    plan: z.enum(["standard", "many_small", "fewer_bigger", "weekend_splurge"]),
+    preference: z.enum(["simple", "medium", "high"]),
   }),
   ledger: z.array(
     z.object({

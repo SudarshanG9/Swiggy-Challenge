@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   Search,
@@ -6,17 +6,10 @@ import {
   CheckCircle2,
   SlidersHorizontal,
   X,
-  Wallet,
   Sparkles,
   Clock3,
 } from "lucide-react";
-import {
-  useAppStore,
-  selectBudget,
-  selectDeliveryConfig,
-} from "../../store/index.ts";
-import { rankFeed } from "../../lib/fitsFilter.ts";
-import { effectiveCap } from "../../lib/constraints/apply.ts";
+import { useAppStore, selectFoodFeed } from "../../store/index.ts";
 import { formatINR } from "../../lib/money.ts";
 import { FoodPhoto, Rating, Shimmer, StatusPanel } from "../common/Primitives";
 import { useSheet } from "../common/useSheet";
@@ -56,10 +49,10 @@ export function ConstraintPills() {
         "Cap: " + formatINR(f.cap) + (f.capBasis === "menu" ? " menu" : ""),
       remove: () => s.updateFilter({ cap: undefined, capBasis: undefined }),
     });
-  if (f.useAllowance)
+  if (f.useBudget)
     pills.push({
-      label: "Pacing allowance",
-      remove: () => s.updateFilter({ useAllowance: undefined }),
+      label: "Budget-aware",
+      remove: () => s.updateFilter({ useBudget: undefined }),
     });
   return pills.length > 0 ? (
     <div className="constraint-pills" aria-label="Applied constraints">
@@ -85,7 +78,6 @@ export default function FoodFeed() {
     nav = useNavigate(),
     { openSheet } = useSheet(),
     [searchParams, setSearchParams] = useSearchParams(),
-    summary = selectBudget(s),
     [fitOnly, setFitOnly] = useState(false);
   const query = searchParams.get("q") ?? "";
   const setQuery = (value: string) =>
@@ -98,23 +90,16 @@ export default function FoodFeed() {
       },
       { replace: true },
     );
-  const cap = effectiveCap(s.filters, s.budget.on ? summary.cap : undefined);
-  const results = useMemo(
-    () =>
-      rankFeed(
-        s.restaurants.filter(
-          (r) =>
-            !query ||
-            [r.name, ...r.cuisines, ...r.menu.map((d) => d.name)].some((t) =>
-              t.toLowerCase().includes(query.toLowerCase()),
-            ),
-        ),
-        s.filters,
-        selectDeliveryConfig(s),
-        cap,
+  const budgetAware = s.budget.on && s.budget.configured;
+  const constrained = budgetAware || s.filters.cap !== undefined;
+  const results = selectFoodFeed(s).filter(
+    ({ r }) =>
+      !query ||
+      [r.name, ...r.cuisines, ...r.menu.map((d) => d.name)].some((t) =>
+        t.toLowerCase().includes(query.toLowerCase()),
       ),
-    [s.restaurants, s.filters, s.studentRewards, query, cap],
-  ); // derived from the shared catalog and current constraints
+  );
+  const visibleFitOnly = constrained && fitOnly;
   const fitting = results.filter((r) => r.status?.kind === "fits").length;
   return (
     <div className="food-content">
@@ -136,30 +121,6 @@ export default function FoodFeed() {
           onChange={(e) => setQuery(e.target.value)}
         />
       </div>
-      {s.budget.on && s.budget.configured && (
-        <section className="budget-strip">
-          <div>
-            <Wallet size={18} />
-            <b>
-              {summary.capType} Cap: {formatINR(summary.cap)} all-in
-            </b>
-          </div>
-          <p>
-            {summary.ordersLeft} orders left · {summary.pace}
-          </p>
-          {summary.state === "exhausted" && (
-            <p className="warning">
-              Budget exhausted.{" "}
-              <button
-                className="text-button"
-                onClick={() => openSheet("spend")}
-              >
-                Change plan
-              </button>
-            </p>
-          )}
-        </section>
-      )}
       <div className="filter-row">
         <button className="chip" onClick={() => openSheet("assistant")}>
           <SlidersHorizontal size={16} /> Filters
@@ -189,12 +150,12 @@ export default function FoodFeed() {
         >
           High protein
         </button>
-        {cap !== undefined && (
+        {constrained && (
           <button
             className={"chip " + (fitOnly ? "selected" : "")}
             onClick={() => setFitOnly((v) => !v)}
           >
-            Under cap
+            Budget picks
           </button>
         )}
       </div>
@@ -221,14 +182,8 @@ export default function FoodFeed() {
       </div>
       <ConstraintPills />
       <div className="section-heading">
-        <h2>
-          {cap !== undefined
-            ? fitting + " places fit your cap"
-            : "Restaurants near you"}
-        </h2>
-        {cap !== undefined && (
-          <span className="muted small">All-in estimates</span>
-        )}
+        <h2>{constrained ? "Recommended near you" : "Restaurants near you"}</h2>
+        {constrained && <span className="muted small">{fitting} matching</span>}
       </div>
       {s.catalogStatus === "loading" || s.catalogStatus === "idle" ? (
         <Shimmer />
@@ -238,10 +193,10 @@ export default function FoodFeed() {
           description={s.catalogError}
           onRetry={s.loadCatalog}
         />
-      ) : results.length === 0 || (fitOnly && fitting === 0) ? (
+      ) : results.length === 0 || (visibleFitOnly && fitting === 0) ? (
         <StatusPanel
           title="No matching restaurants"
-          description="Try clearing a constraint or increasing your spending cap."
+          description="Try clearing a search filter or browse all restaurants."
           onRetry={() => {
             s.clearFilters();
             setQuery("");
@@ -251,7 +206,7 @@ export default function FoodFeed() {
       ) : (
         <div className="restaurant-list">
           {results
-            .filter((x) => !fitOnly || x.status?.kind === "fits")
+            .filter((x) => !visibleFitOnly || x.status?.kind === "fits")
             .map(({ r, meal, status }) => (
               <article className="restaurant-card" key={r.id}>
                 <button
@@ -277,7 +232,7 @@ export default function FoodFeed() {
                     </span>
                   </div>
                 </button>
-                {cap !== undefined && status?.kind === "fits" && meal && (
+                {constrained && status?.kind === "fits" && meal && (
                   <button
                     className="fit-footer"
                     onClick={() => nav("/food/" + r.id)}
@@ -285,8 +240,10 @@ export default function FoodFeed() {
                     <CheckCircle2 size={19} />
                     <span>
                       <b>
-                        Fits your {formatINR(cap)} cap · {formatINR(meal.total)}{" "}
-                        all-in
+                        {formatINR(meal.total)} all-in{" "}
+                        <span className="budget-fit-label">
+                          · {budgetAware ? "Within budget" : "Within request"}
+                        </span>
                       </b>
                       <small>
                         {meal.dishes.map((d) => d.name).join(" + ")}
@@ -296,14 +253,19 @@ export default function FoodFeed() {
                 )}
                 {status?.kind === "over" && meal && (
                   <div className="over-footer">
-                    <span>{formatINR(status.by)} over current cap</span>
+                    <span>
+                      Outside{" "}
+                      {budgetAware
+                        ? "current budget or filters"
+                        : "your request"}
+                    </span>
                     <small>
                       {formatINR(meal.total)} all-in ·{" "}
                       {meal.dishes.map((d) => d.name).join(" + ")}
                     </small>
                   </div>
                 )}
-                {cap === undefined && r.offer && (
+                {!constrained && r.offer && (
                   <div className="offer-footer">
                     <Sparkles size={14} />
                     {r.offer.label}

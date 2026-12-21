@@ -4,7 +4,6 @@ import {
   Wallet,
   ArrowRight,
   CreditCard,
-  AlertCircle,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -13,7 +12,7 @@ import {
   selectBudget,
   selectImpact,
 } from "../../store/index.ts";
-import { formatINR, approximateINR } from "../../lib/money.ts";
+import { formatINR } from "../../lib/money.ts";
 import { dishPrice } from "../../lib/fitsFilter.ts";
 import {
   BackTitle,
@@ -25,7 +24,6 @@ import {
 export default function Checkout() {
   const s = useAppStore(),
     cart = selectCart(s),
-    summary = selectBudget(s),
     impact = selectImpact(s),
     nav = useNavigate();
   if (!cart?.lines.length)
@@ -80,32 +78,22 @@ export default function Checkout() {
         <PriceRow label="Total payable" amount={cart.bill.total} strong />
       </section>
       {s.budget.on && (
-        <section
-          className={"impact-card " + (impact.over ? "impact-warning" : "")}
+        <div
+          className={"checkout-budget-note " + (impact.over ? "warning" : "")}
         >
-          <div className="flex-between">
-            <h3>
-              <Wallet size={18} /> Budget impact
-            </h3>
-            <span className={"pill " + (impact.over ? "warn" : "success")}>
-              {impact.over ? "Over cap" : "Fits plan"}
-            </span>
+          <Wallet size={18} />
+          <div>
+            <b>
+              {impact.remaining >= 0
+                ? formatINR(impact.remaining) + " left after this order"
+                : formatINR(-impact.remaining) +
+                  " over budget after this order"}
+            </b>
+            {impact.over && (
+              <p className="small">You can still continue with the order.</p>
+            )}
           </div>
-          {impact.over && (
-            <p>
-              <AlertCircle size={16} /> This order exceeds your current{" "}
-              {formatINR(summary.cap)} cap. You can still continue.
-            </p>
-          )}
-          <div className="impact-balance">
-            <b>{approximateINR(impact.remaining)} left</b>
-            <small>for {impact.ordersLeft} more orders</small>
-          </div>
-          <div className="flex-between">
-            <span>Next order allowance</span>
-            <b>{formatINR(impact.cap)}</b>
-          </div>
-        </section>
+        </div>
       )}
       <div className="secure-note">
         <ShieldCheck size={22} />
@@ -155,12 +143,9 @@ export function FoodConfirmation() {
         <div className="card">
           <h2>Budget updated</h2>
           <b className="display-amount">
-            {approximateINR(summary.remaining)} left
+            {formatINR(Math.abs(summary.remaining))}{" "}
+            {summary.remaining < 0 ? "over budget" : "left"}
           </b>
-          <p>
-            {summary.ordersLeft} orders left · {formatINR(summary.cap)}{" "}
-            allowance
-          </p>
         </div>
       )}
       <p className="muted">No real payment or order was placed.</p>

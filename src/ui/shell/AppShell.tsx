@@ -14,14 +14,13 @@ import {
   Wallet,
   ShoppingBag,
 } from "lucide-react";
-import { useAppStore, selectBudget, selectCart } from "../../store/index.ts";
-import { approximateINR, formatINR } from "../../lib/money.ts";
+import { useAppStore, selectCart } from "../../store/index.ts";
+import { formatINR } from "../../lib/money.ts";
 import { CONFIG } from "../../data/config.ts";
 import { useSheet } from "../common/useSheet";
 import { Footer } from "../common/Primitives";
 export function AppShell({ children }: { children: ReactNode }) {
   const s = useAppStore(),
-    summary = selectBudget(s),
     cart = selectCart(s),
     nav = useNavigate(),
     location = useLocation(),
@@ -33,11 +32,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     const t = setTimeout(() => setToast(""), 2200);
     return () => clearTimeout(t);
   }, [toast]);
-  const toggle = () => {
-    if (s.budget.on) s.setBudgetOn(false);
-    else if (!s.budget.configured) openSheet("spend");
-    else s.setBudgetOn(true);
-  };
   return (
     <div className={"phone-frame " + (dine ? "dine-theme" : "")}>
       <header className="topbar">
@@ -79,26 +73,17 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
           </div>{" "}
           <div className="header-budget">
-            {s.budget.on && (
-              <button
-                className="wallet-pill"
-                onClick={() => openSheet("spend")}
-              >
-                {approximateINR(summary.remaining)} left
-              </button>
-            )}
             <button
               className={"budget-toggle " + (s.budget.on ? "enabled" : "")}
-              role="switch"
-              aria-checked={s.budget.on}
-              aria-label="Budget Mode"
-              onClick={toggle}
+              aria-label="Budget settings"
+              aria-haspopup="dialog"
+              onClick={() => openSheet("spend")}
             >
               <Wallet size={17} />
-              <span>Budget</span>
-              <span className="switch-track">
-                <i />
-              </span>
+              <span>Budget{s.budget.on ? " on" : ""}</span>
+              {s.budget.on && (
+                <span className="budget-indicator" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>

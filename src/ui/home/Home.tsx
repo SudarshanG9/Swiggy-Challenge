@@ -8,18 +8,24 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useAppStore, selectBudget } from "../../store/index.ts";
-import { approximateINR, formatINR } from "../../lib/money.ts";
+import { useAppStore, selectFoodFeed } from "../../store/index.ts";
+import { formatINR } from "../../lib/money.ts";
+import { PREFERENCE_LABELS } from "../../lib/budgetRecommendations.ts";
 import { FoodPhoto } from "../common/Primitives";
 import { useSheet } from "../common/useSheet";
 import { useState } from "react";
 export default function Home() {
   const s = useAppStore(),
-    summary = selectBudget(s),
     nav = useNavigate(),
     { openSheet } = useSheet(),
     [notice, setNotice] = useState(false),
     [query, setQuery] = useState("");
+  const budgetAware = s.budget.on && s.budget.configured;
+  const popular = budgetAware
+    ? selectFoodFeed(s)
+        .filter((x) => x.status?.kind === "fits")
+        .slice(0, 2)
+    : s.restaurants.slice(0, 2).map((r) => ({ r, meal: null }));
   return (
     <div className="home-content">
       <form
@@ -71,75 +77,46 @@ export default function Home() {
         </p>
       )}
       {s.budget.on && s.budget.configured ? (
-        <section className="wallet-card">
-          <div className="wallet-top">
-            <div>
-              <Wallet size={18} />
-              <span>
-                {s.budget.period === "monthly" ? "Monthly" : "Weekly"} plan
-              </span>
-            </div>
-            <button onClick={() => openSheet("spend")} className="text-button">
-              Manage plan <ChevronRight size={14} />
-            </button>
+        <section className="home-budget-row">
+          <div className="budget-row-icon">
+            <Wallet size={20} />
           </div>
-          <b className="wallet-amount">
-            {approximateINR(summary.remaining)} <span>left</span>
-          </b>
-          <div className="wallet-progress">
-            <i
-              style={{
-                width:
-                  Math.min(100, (summary.spent / s.budget.total) * 100) + "%",
-              }}
-            />
+          <div>
+            <h3>Budget picks</h3>
+            <p>{PREFERENCE_LABELS[s.budget.preference]} price preference</p>
           </div>
-          <div className="wallet-facts">
-            <span>
-              <b>{summary.ordersLeft}</b> orders left
-            </span>
-            <span>
-              <b>{formatINR(summary.cap)}</b>/order
-            </span>
-            <span className="pace">{summary.pace}</span>
-          </div>
-          <div className="wallet-actions">
-            <button className="primary-button" onClick={() => nav("/food")}>
-              Find meals
-            </button>
-            <button
-              className="secondary-button"
-              onClick={() => nav("/dineout")}
-            >
-              Plan a table
-            </button>
-          </div>
+          <button className="text-button" onClick={() => nav("/food")}>
+            Explore <ChevronRight size={15} />
+          </button>
         </section>
       ) : (
-        <section className="budget-promo">
-          <div className="round-icon">
-            <Wallet size={21} />
+        <section className="home-budget-row">
+          <div className="budget-row-icon">
+            <Wallet size={20} />
           </div>
-          <h2>Budget Mode</h2>
-          <p>Set a spending plan and see all-in prices before ordering.</p>
+          <div>
+            <h3>Budget Mode</h3>
+            <p>Find all-in prices within your spending budget.</p>
+          </div>
           <button
+            className="text-button"
+            aria-label="Set up Budget Mode"
             onClick={() => openSheet("spend")}
-            className="secondary-button"
           >
-            Set up Budget Mode <ArrowRight size={17} />
+            Set up <ArrowRight size={15} />
           </button>
         </section>
       )}
-      {s.restaurants.length > 0 && (
+      {popular.length > 0 && (
         <section className="nearby-section">
           <div className="section-heading">
-            <h2>Popular nearby</h2>
+            <h2>{budgetAware ? "Recommended nearby" : "Popular nearby"}</h2>
             <button className="text-button" onClick={() => nav("/food")}>
               See all <ChevronRight size={15} />
             </button>
           </div>
           <div className="nearby-grid">
-            {s.restaurants.slice(0, 2).map((r) => (
+            {popular.map(({ r, meal }) => (
               <button
                 key={r.id}
                 className="nearby-card"
@@ -148,7 +125,9 @@ export default function Home() {
                 <FoodPhoto image={r.image} />
                 <b>{r.name}</b>
                 <small>
-                  {r.etaMin.join("–")} min · {r.area}
+                  {meal
+                    ? formatINR(meal.total) + " all-in"
+                    : r.etaMin.join("–") + " min · " + r.area}
                 </small>
               </button>
             ))}

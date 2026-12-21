@@ -8,6 +8,8 @@ import { connector, buildCartBill } from "../connector/MockConnector.ts";
 import type { SwiggyConnector } from "../connector/SwiggyConnector.ts";
 import { CONFIG } from "../data/config.ts";
 import { budgetSummary, budgetImpact } from "../lib/budgetPlan.ts";
+import { recommendBudget } from "../lib/budgetRecommendations.ts";
+import { rankFeed } from "../lib/fitsFilter.ts";
 import type {
   Budget,
   Cart,
@@ -17,7 +19,7 @@ import type {
   LedgerEntry,
   Line,
   Period,
-  Style,
+  BudgetPreference,
   Diet3,
   Profile,
 } from "../lib/types.ts";
@@ -66,7 +68,11 @@ export interface AppState {
   error: string;
   loadCatalog: () => Promise<void>;
   setBudgetOn: (on: boolean) => void;
-  saveBudget: (total: number, period: Period, plan: Style) => void;
+  saveBudget: (
+    total: number,
+    period: Period,
+    preference: BudgetPreference,
+  ) => void;
   setFilters: (filters: Filters) => void;
   updateFilter: (part: Partial<Filters>) => void;
   clearFilters: () => void;
@@ -116,6 +122,19 @@ export const selectImpact = (s: AppState) =>
     selectCart(s)?.bill.total ?? 0,
   );
 export const selectDeliveryConfig = deliveryConfig;
+export const selectFoodFeed = (s: AppState, filters: Filters = s.filters) =>
+  s.budget.on && s.budget.configured
+    ? recommendBudget(
+        s.restaurants,
+        filters,
+        deliveryConfig(s),
+        selectBudget(s).available,
+        s.budget.preference,
+      ).rows
+    : rankFeed(s.restaurants, filters, deliveryConfig(s), filters.cap).map(
+        (row) => ({ ...row, preferred: false, alternatives: [] }),
+      );
+
 const memoryStorage = (): StateStorage => {
   const m = new Map<string, string>();
   return {
@@ -166,9 +185,11 @@ export function createAppStore(
             budget: { ...s.budget, on },
             ...(!on ? { filters: blankFilters() } : {}),
           })),
-        saveBudget: (total, period, plan) => {
+        saveBudget: (total, period, preference) => {
           if (!Number.isSafeInteger(total) || total <= 0) return;
-          set({ budget: { on: true, configured: true, total, period, plan } });
+          set({
+            budget: { on: true, configured: true, total, period, preference },
+          });
         },
         setFilters: (filters) => set({ filters }),
         updateFilter: (part) =>
@@ -360,7 +381,32 @@ export function createAppStore(
           filters: s.filters,
           table: s.table,
         }),
-        migrate: () => ({}),
+        migrate: (persisted, version) => {
+          if (version !== 1 || !persisted || typeof persisted !== "object")
+            return {};
+          const old = persisted as Partial<AppState> & {
+            budget?: Budget & { plan?: string };
+          };
+          const previous = old.budget;
+          if (!previous) return {};
+          const preference: BudgetPreference =
+            previous.plan === "many_small"
+              ? "simple"
+              : previous.plan === "fewer_bigger" ||
+                  previous.plan === "weekend_splurge"
+                ? "high"
+                : "medium";
+          return {
+            ...old,
+            budget: {
+              on: previous.on,
+              configured: previous.configured,
+              period: previous.period,
+              total: previous.total,
+              preference,
+            },
+          };
+        },
       },
     ),
   );

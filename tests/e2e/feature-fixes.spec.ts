@@ -96,6 +96,42 @@ test("normal homepage search does not turn on Budget Mode", async ({
     page.getByRole("heading", { name: "Biryani Yard" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("switch", { name: "Budget Mode" }),
-  ).toHaveAttribute("aria-checked", "false");
+    page.getByRole("button", { name: "Budget settings" }),
+  ).toHaveText("Budget");
+});
+
+test("budget preferences remain in a compact settings sheet and can be changed without order quotas", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Budget settings" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Budget Mode" }),
+  ).toBeVisible();
+  await expect(page.getByText("₹1,132 left", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "High", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "High", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Turn on Budget Mode" }).click();
+  await expect(page.locator(".topbar")).not.toContainText("₹");
+  await page.getByRole("link", { name: "Food", exact: true }).click();
+  await expect(
+    page.getByText("Within budget", { exact: false }).first(),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Budget settings" }).click();
+  await expect(
+    page.getByRole("button", { name: "High", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Simple", exact: true }).click();
+  await page.getByRole("button", { name: "Save budget" }).click();
+  await expect(page.locator(".topbar")).not.toContainText("₹");
+  await page.getByRole("button", { name: "Budget settings" }).click();
+  await expect(
+    page.getByRole("button", { name: "Simple", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Turn Budget Mode off" }).click();
+  await expect(
+    page.getByRole("button", { name: "Budget settings" }),
+  ).toHaveText("Budget");
 });

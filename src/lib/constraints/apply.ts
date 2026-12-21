@@ -7,17 +7,6 @@ export function apply(c: ConstraintSet): Filters {
     mealTime: c.mealTime,
     cap: c.capAllIn,
     capBasis: c.capBasis,
-    useAllowance: c.useAllowance,
+    useBudget: c.useBudget,
   };
 }
-export const effectiveCap = (
-  filters: Filters,
-  allowance: number | undefined,
-) =>
-  filters.cap === undefined
-    ? filters.useAllowance || allowance !== undefined
-      ? allowance
-      : undefined
-    : filters.capBasis === "menu"
-      ? filters.cap
-      : Math.min(filters.cap, allowance ?? Infinity);

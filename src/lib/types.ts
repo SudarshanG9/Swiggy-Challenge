@@ -74,7 +74,7 @@ export interface ConstraintSet {
   mealTime?: MealTime;
   capAllIn?: Paise;
   capBasis?: "allin" | "menu";
-  useAllowance?: boolean;
+  useBudget?: boolean;
   people?: number;
   budget?: Paise;
 }
@@ -85,17 +85,16 @@ export interface Filters {
   mealTime?: MealTime;
   cap?: Paise;
   capBasis?: "allin" | "menu";
-  useAllowance?: boolean;
+  useBudget?: boolean;
 }
-export type Style =
-  "standard" | "many_small" | "fewer_bigger" | "weekend_splurge";
+export type BudgetPreference = "simple" | "medium" | "high";
 export type Period = "weekly" | "monthly";
 export interface Budget {
   on: boolean;
   configured: boolean;
   total: Paise;
   period: Period;
-  plan: Style;
+  preference: BudgetPreference;
 }
 export interface LedgerEntry {
   id: string;

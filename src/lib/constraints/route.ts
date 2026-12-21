@@ -11,6 +11,6 @@ export const route = (
         c.tags.length ||
         c.cuisine ||
         c.mealTime ||
-        c.useAllowance
+        c.useBudget
       ? "FOOD_FILTER"
       : "UNKNOWN";

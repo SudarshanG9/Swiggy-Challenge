@@ -37,7 +37,12 @@ export function parse(input: string): ConstraintSet {
       c.capBasis = /before tax|menu price/.test(text) ? "menu" : "allin";
     }
   }
-  if (/on track|allowance|pacing/.test(text)) c.useAllowance = true;
+  if (
+    /on track|allowance|pacing|within my budget|inside my budget|budget picks/.test(
+      text,
+    )
+  )
+    c.useBudget = true;
   c.intent = route(text, c);
   if (c.intent === "DINEOUT_GROUP") {
     c.budget = c.capAllIn;

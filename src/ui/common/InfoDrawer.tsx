@@ -53,6 +53,15 @@ export function InfoDrawer({
         </p>
       </section>
       <section className="assumption-section">
+        <h3>Budget recommendations</h3>
+        <p>
+          Price preferences use current affordable sample menu options. They do
+          not set a fixed number of orders or a per-order limit. Spending is
+          calculated from completed delivery purchases; the demo clock does not
+          forecast future spending.
+        </p>
+      </section>
+      <section className="assumption-section">
         <h3>Dineout pricing</h3>
         <dl>
           <dt>GST</dt>

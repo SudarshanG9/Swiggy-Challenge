@@ -5,7 +5,7 @@
     "configured": false,
     "total": 150000,
     "period": "monthly",
-    "plan": "standard"
+    "preference": "medium"
   },
   "ledger": [
     {

@@ -9,18 +9,22 @@ test("budget setup, constraint search, checkout and group smart save", async ({
     page.getByRole("heading", { name: "What are you in the mood for?" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("switch", { name: "Budget Mode" }),
-  ).toHaveAttribute("aria-checked", "false");
-  await page.getByRole("switch", { name: "Budget Mode" }).click();
+    page.getByRole("button", { name: "Budget settings" }),
+  ).toHaveText("Budget");
+  await page.getByRole("button", { name: "Budget settings" }).click();
+  await expect(page.getByRole("dialog", { name: "Budget Mode" })).toBeVisible();
+  await expect(page.getByText("₹1,132 left", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Simple", exact: true }).click();
+  await page.getByRole("button", { name: "Turn on Budget Mode" }).click();
   await expect(
-    page.getByRole("dialog", { name: "Your Spend Plan" }),
-  ).toBeVisible();
-  await expect(page.getByText("₹1,500 buys about 8 real orders")).toBeVisible();
-  await page.getByRole("button", { name: "Confirm Spend Plan" }).click();
-  await expect(page.getByRole("button", { name: "₹1,132 left" })).toBeVisible();
+    page.getByRole("button", { name: "Budget settings" }),
+  ).toHaveText("Budget on");
+  await expect(page.locator(".topbar")).not.toContainText("₹");
   await page.getByRole("link", { name: "Food", exact: true }).click();
-  await expect(page.getByText("Active Cap: ₹188 all-in")).toBeVisible();
-  await expect(page.getByText(/Fits your ₹188 cap/).first()).toBeVisible();
+  await expect(
+    page.getByText("Within budget", { exact: false }).first(),
+  ).toBeVisible();
+  await expect(page.getByText("Active Cap:", { exact: false })).toHaveCount(0);
   await page.getByRole("button", { name: "Ask Budget AI" }).click();
   await page
     .getByRole("textbox", { name: "Budget assistant message" })
@@ -41,19 +45,26 @@ test("budget setup, constraint search, checkout and group smart save", async ({
     .getByRole("button", { name: /Roll & Bowl/ })
     .first()
     .click();
-  await page.getByRole("button", { name: "Add suggested meal" }).click();
+  await page.getByRole("button", { name: "Other picks", exact: true }).click();
+  await page
+    .locator(".budget-menu-option")
+    .filter({ hasText: "₹174.03 all-in" })
+    .getByRole("button", { name: "Add", exact: true })
+    .click();
   await page.getByRole("button", { name: /2 items · ₹174.03 all-in/ }).click();
   await expect(
     page.getByText("₹174.03", { exact: true }).first(),
   ).toBeVisible();
-  await expect(page.getByText("₹191", { exact: true })).toBeVisible();
+  await expect(page.getByText("₹957.97 left after this order")).toBeVisible();
   await page.getByRole("button", { name: "Pay ₹174.03 (demo)" }).click();
   await expect(
     page.getByRole("heading", { name: "Order simulated!" }),
   ).toBeVisible();
-  await expect(page.getByRole("button", { name: "₹958 left" })).toBeVisible();
+  await expect(page.getByText("₹957.97 left", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Back to food" }).click();
-  await expect(page.getByText("Active Cap: ₹191 all-in")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Budget settings" }),
+  ).toHaveText("Budget on");
   await page.getByRole("button", { name: "Ask Budget AI" }).click();
   await page
     .getByRole("button", { name: "Dineout for 4 friends (mixed) under ₹1,500" })
@@ -108,8 +119,8 @@ test("budget setup, constraint search, checkout and group smart save", async ({
   await expect(page.getByText("₹17.58 incl. GST")).toBeVisible();
   await page.getByRole("button", { name: "Reset demo to seed" }).click();
   await expect(
-    page.getByRole("switch", { name: "Budget Mode" }),
-  ).toHaveAttribute("aria-checked", "false");
+    page.getByRole("button", { name: "Budget settings" }),
+  ).toHaveText("Budget");
   expect(errors).toEqual([]);
 });
 test("budget and cart persist, keyboard reset excludes text entry", async ({
@@ -117,18 +128,22 @@ test("budget and cart persist, keyboard reset excludes text entry", async ({
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Set up Budget Mode" }).click();
-  await page.getByRole("button", { name: "Confirm Spend Plan" }).click();
+  await page.getByRole("button", { name: "Turn on Budget Mode" }).click();
   await page.reload();
-  await expect(page.getByRole("button", { name: "₹1,132 left" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Budget settings" }),
+  ).toHaveText("Budget on");
   await page.getByRole("button", { name: "Ask Budget AI" }).click();
   const input = page.getByRole("textbox", { name: "Budget assistant message" });
   await input.fill("Dinner");
   await input.press("Shift+R");
   await expect(input).toHaveValue("DinnerR");
-  await expect(page.getByRole("button", { name: "₹1,132 left" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Budget settings" }),
+  ).toHaveText("Budget on");
   await page.getByRole("button", { name: "Close sheet" }).click();
   await page.locator("body").press("Shift+R");
   await expect(
-    page.getByRole("switch", { name: "Budget Mode" }),
-  ).toHaveAttribute("aria-checked", "false");
+    page.getByRole("button", { name: "Budget settings" }),
+  ).toHaveText("Budget");
 });

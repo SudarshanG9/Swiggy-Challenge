@@ -5,10 +5,11 @@ import { CONFIG } from "../../src/data/config.ts";
 import {
   createAppStore,
   selectBudget,
+  selectFoodFeed,
   selectCart,
 } from "../../src/store/index.ts";
 import { parse } from "../../src/lib/constraints/parse.ts";
-import { apply, effectiveCap } from "../../src/lib/constraints/apply.ts";
+import { apply } from "../../src/lib/constraints/apply.ts";
 import { rankFeed } from "../../src/lib/fitsFilter.ts";
 it("validates all seeded catalog data and constraint parsing", async () => {
   const c = new MockConnector(0),
@@ -24,7 +25,7 @@ it("validates all seeded catalog data and constraint parsing", async () => {
   ] as const)
     assert.equal(parse(input).intent, expected);
   const f = apply(parse("Veg high-protein dinner under ₹185 all-in"));
-  assert.equal(effectiveCap(f, 18800), 18500);
+  assert.equal(f.cap, 18500);
   assert.equal(
     rankFeed(rs, f, CONFIG.delivery, 18500).filter(
       (x) => x.status?.kind === "fits",
@@ -49,7 +50,7 @@ it("propagates mock checkout to wallet, cart and ledger exactly once", async () 
   const adapter = new MockConnector(0),
     s = createAppStore(adapter);
   await s.getState().loadCatalog();
-  s.getState().saveBudget(150000, "monthly", "standard");
+  s.getState().saveBudget(150000, "monthly", "medium");
   assert.equal(selectBudget(s.getState()).remaining, 113200);
   const r = s.getState().restaurants[0];
   s.getState().setMeal(r.id, [r.menu[0].id, r.menu[1].id]);
@@ -60,7 +61,7 @@ it("propagates mock checkout to wallet, cart and ledger exactly once", async () 
   ]);
   assert.deepEqual(result, [true, false]);
   assert.equal(selectBudget(s.getState()).remaining, 95797);
-  assert.equal(selectBudget(s.getState()).cap, 19100);
+  assert.equal(selectBudget(s.getState()).available, 95797);
   assert.equal(s.getState().ledger.length, 3);
   assert.equal(s.getState().cart, null);
   s.getState().reset();
@@ -111,7 +112,7 @@ it("persists budget settings and validates a table reservation exactly once", as
     };
   const s = createAppStore(c, storage);
   await s.getState().loadCatalog();
-  s.getState().saveBudget(150000, "monthly", "standard");
+  s.getState().saveBudget(150000, "monthly", "medium");
   s.getState().setStudentRewards(false);
   const restored = createAppStore(c, storage);
   assert.equal(restored.getState().budget.on, true);
@@ -181,4 +182,67 @@ it("books a table without a meal plan, separately from a planned reservation", a
   assert.equal(s.getState().lastBooking?.guests, 3);
   assert.deepEqual(s.getState().table, initialTable);
   assert.equal(s.getState().ledger.length, 2);
+});
+
+it("re-ranks recommendations when a checkout or preference change updates available money", async () => {
+  const store = createAppStore(new MockConnector(0));
+  await store.getState().loadCatalog();
+  store.getState().saveBudget(55000, "monthly", "simple");
+  const before = selectFoodFeed(store.getState()).filter(
+    (x) => x.status?.kind === "fits",
+  );
+  assert.ok(before.length > 0);
+  const first = before[0];
+  store.getState().setMeal(
+    first.r.id,
+    first.meal!.dishes.map((d) => d.id),
+  );
+  assert.equal(selectCart(store.getState())!.bill.total, first.meal!.total);
+  await store.getState().placeOrder();
+  assert.equal(
+    selectBudget(store.getState()).remaining,
+    18200 - first.meal!.total,
+  );
+  const after = selectFoodFeed(store.getState()).filter(
+    (x) => x.status?.kind === "fits",
+  );
+  assert.ok(after.length < before.length);
+  store.getState().saveBudget(150000, "monthly", "high");
+  assert.ok(
+    selectFoodFeed(store.getState()).filter((x) => x.status?.kind === "fits")
+      .length > after.length,
+  );
+});
+it("migrates previous order-count preferences without deleting actual spend", async () => {
+  const records = new Map<string, string>([
+    [
+      "pocket-plate-demo",
+      JSON.stringify({
+        version: 1,
+        state: {
+          budget: {
+            on: true,
+            configured: true,
+            total: 150000,
+            period: "monthly",
+            plan: "many_small",
+          },
+          ledger: [{ id: "old", total: 12345, day: 2, restaurant: "A" }],
+          clockToday: 6,
+        },
+      }),
+    ],
+  ]);
+  const store = createAppStore(new MockConnector(0), {
+    getItem: (k) => records.get(k) ?? null,
+    setItem: (k, v) => {
+      records.set(k, v);
+    },
+    removeItem: (k) => {
+      records.delete(k);
+    },
+  });
+  assert.equal(store.getState().budget.preference, "simple");
+  assert.equal(selectBudget(store.getState()).remaining, 137655);
+  assert.equal(store.getState().ledger[0].id, "old");
 });
